@@ -98,7 +98,7 @@
         "magic": "MAGIC_COMMIT"
     },
     "reference": {
-        "open_pdks": "2fdf40d5736413bb321c31418462aefc17b919b8",
+        "open_pdks": "93ff4ad5edd74ed72f444d2aecead86afe90b072",
         "magic": "d157eea7f3c397271a0b6d1e5a98b06101284a13",
         "gf180mcu_pdk": "a897aa30369d3bcec87d9d50ce9b01f320f854ef",
         "gf180mcu_fd_pr": "ad8d90a375cc3d2d55e3d7b78f42e96964654e75",
@@ -109,7 +109,7 @@
         "gf180mcu_fd_ip_sram": "ef93217c7677975aa03c690889ae9f15bdb4b550",
         "gf180mcu_as_sc_mcu7t3v3": "d954799a5cd0e717ee9477c6ceca4b5550bfdc95",
         "gf180mcu_re_efuse": "9941e38e7670a12f3f3a744bea4f9d2f04e6a669",
-        "gf180mcu_ocd_io": "8cdf7800413d6440e94b68e4167d26860788da52",
+        "gf180mcu_ocd_io": "4e55e60c9d85135cb505bc7690cf8c3ae4f9cf90",
         "gf180mcu_ocd_alpha": "0597ebd5732987dbcd149e02c38525c1c5bf2a58",
         "gf180mcu_ocd_ip_sram": "d41c7447d34d0c298158094378c8268560941724",
         "gf180mcu_ocd_sc_rt12t3v3": "d7a479fa891911ea0bd888eb80935e743681d6aa",
