@@ -16,7 +16,8 @@ proc gf180mcu::cap_mim_2p0fF_defaults {} {
     return {w 5.00 l 5.00 val 54.516 carea 1.99 cperi 0.2383 \
 		class capacitor \
 		nx 1 ny 1 dummy 0 square 0 lmin 5.00 wmin 5.00 \
-		lmax 100.0 wmax 100.0 dc 0 bconnect 1 tconnect 1}
+		lmax 100.0 wmax 100.0 dc 0 bconnect 1 tconnect 1 \
+		connect_all 0}
 }
 #endif MIM
 
@@ -53,6 +54,9 @@ proc gf180mcu::cap_recalc {field parameters} {
 #  cperi  Perimeter capacitange (per um)
 #  dummy  Add dummy cap
 #  square Make square capacitor
+#  bconnect  Connect bottom plates within each column
+#  tconnect  Connect top plates within each column
+#  connect_all  Tie all columns together into one capacitor
 #
 #  (not user-editable)
 #
@@ -108,6 +112,24 @@ proc gf180mcu::cap_mim_2p0fF_convert {parameters} {
 #endif
 
 #----------------------------------------------------------------
+# Keep the per-column connection checkboxes consistent with
+# connect_all.  When all columns are tied, both plates are forced
+# on and the individual checkboxes are disabled.
+#----------------------------------------------------------------
+
+proc gf180mcu::cap_connect_all_update {} {
+    if {[info exists ::magic::connect_all_val] && $::magic::connect_all_val} {
+	set ::magic::tconnect_val 1
+	set ::magic::bconnect_val 1
+	catch {.params.body.area.edits.tconnect_chk configure -state disabled}
+	catch {.params.body.area.edits.bconnect_chk configure -state disabled}
+    } else {
+	catch {.params.body.area.edits.tconnect_chk configure -state normal}
+	catch {.params.body.area.edits.bconnect_chk configure -state normal}
+    }
+}
+
+#----------------------------------------------------------------
 # capacitor: Interactively specifies the fixed layout parameters
 #----------------------------------------------------------------
 
@@ -127,10 +149,20 @@ proc gf180mcu::cap_dialog {device parameters} {
 	magic::add_checkbox square "Square capacitor" $parameters
     }
     if {[dict exists $parameters bconnect]} {
-	magic::add_checkbox bconnect "Connect bottom plates in array" $parameters
+	magic::add_checkbox bconnect "Connect bottom plates in each column" $parameters
     }
     if {[dict exists $parameters tconnect]} {
-	magic::add_checkbox tconnect "Connect top plates in array" $parameters
+	magic::add_checkbox tconnect "Connect top plates in each column" $parameters
+    }
+    if {[dict exists $parameters connect_all]} {
+	magic::add_checkbox connect_all "Tie all columns into one capacitor" $parameters
+	catch {
+	    .params.body.area.edits.connect_all_chk configure -command \
+		"gf180mcu::cap_connect_all_update"
+	}
+	if {[dict get $parameters connect_all]} {
+	    gf180mcu::cap_connect_all_update
+	}
     }
 
     magic::add_dependency gf180mcu::cap_recalc $device gf180mcu l w val
@@ -472,11 +504,19 @@ proc gf180mcu::cap_draw {parameters} {
     set top_metal_width 0
     set bconnect 0	;# connect bottom plates in array
     set tconnect 0	;# connect top plates in array
+    set connect_all 0	;# tie all columns together
     set top_type ""
 
     # Set a local variable for each parameter (e.g., $l, $w, etc.)
     foreach key [dict keys $parameters] {
         set $key [dict get $parameters $key]
+    }
+
+    # connect_all ties both plates across all columns, so it also needs
+    # the per-column row straps to bring every row out to the buses.
+    if {$connect_all && ($nx > 1)} {
+	set tconnect 1
+	set bconnect 1
     }
 
     # Normalize distance units to microns
@@ -572,6 +612,63 @@ proc gf180mcu::cap_draw {parameters} {
         box move e ${dx}um
     }
     popbox
+
+    # The connections drawn above only run in the Y direction, leaving
+    # each column as a separate capacitor bank.  Optionally add top and
+    # bottom buses outside the array to tie all columns together.  The
+    # buses are on opposite sides of the array so that they cannot short
+    # to the other plate's vertical strap.
+    if {$connect_all && ($nx > 1) && ($top_metal_width > 0) && ($top_type != "")} {
+	set bus_width $top_metal_width
+	set bus_halfw [expr {$bus_width / 2.0}]
+	# The array bounding box already includes the 0.6um bottom-metal
+	# surround, so 1.4um leaves more than the 1.2um MIM-to-m5 spacing.
+	set bus_clear 1.4
+	set bus_top_y [expr {$corey / 2.0 + $bus_clear + $bus_halfw}]
+	set bus_bot_y [expr {-$corey / 2.0 - $bus_clear - $bus_halfw}]
+
+	# Extend each column's top and bottom straps out to the buses.
+	# connect_all ties both plates, independent of the per-column
+	# tconnect/bconnect settings.
+	for {set xp 0} {$xp < $nx} {incr xp} {
+	    set xpos [expr {-$corellx + $xp * $dx}]
+	    pushbox
+	    box move e ${xpos}um
+	    box move n [expr {$l / 2.0 - 0.5}]um
+	    box grow e ${bus_halfw}um
+	    box grow w ${bus_halfw}um
+	    box grow n [expr {$bus_top_y + $bus_halfw - ($l / 2.0 - 0.5)}]um
+	    paint ${top_type}
+	    popbox
+	    pushbox
+	    box move e [expr {$xpos + $cdx}]um
+	    box move n [expr {-$l / 2.0 + 0.5}]um
+	    box grow e ${bus_halfw}um
+	    box grow w ${bus_halfw}um
+	    box grow s [expr {-$l / 2.0 + 0.5 - $bus_bot_y + $bus_halfw}]um
+	    paint ${top_type}
+	    popbox
+	}
+
+	# Horizontal buses across all columns.
+	pushbox
+	box move n ${bus_top_y}um
+	box grow e [expr {$corex / 2.0 + $bus_halfw}]um
+	box grow w [expr {$corex / 2.0 + $bus_halfw}]um
+	box grow n ${bus_halfw}um
+	box grow s ${bus_halfw}um
+	paint ${top_type}
+	popbox
+	pushbox
+	box move s [expr {-$bus_bot_y}]um
+	box grow e [expr {$corex / 2.0 + $bus_halfw}]um
+	box grow w [expr {$corex / 2.0 + $bus_halfw}]um
+	box grow n ${bus_halfw}um
+	box grow s ${bus_halfw}um
+	paint ${top_type}
+	popbox
+    }
+
     popbox
 
     tech revert
