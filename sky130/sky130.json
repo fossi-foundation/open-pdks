@@ -94,7 +94,7 @@
         "magic": "MAGIC_COMMIT"
     },
     "reference": {
-        "open_pdks": "0c1f82326278a0871f0a1fc4bdacf94c88e78e4d",
+        "open_pdks": "2fdf40d5736413bb321c31418462aefc17b919b8",
         "magic": "d157eea7f3c397271a0b6d1e5a98b06101284a13",
         "sky130_fd_pr": "29b55153fd9f4badef05a02667184b81789d1f61",
         "sky130_fd_io": "3ea30515f909f1c2f7e6ee887e83bd7fb4a78b90",
