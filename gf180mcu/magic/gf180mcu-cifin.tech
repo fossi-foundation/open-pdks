@@ -608,6 +608,14 @@ style  import
  and-not RESDEF
 #endif (HRPOLY1K)
 
+ layer rm1 MET1
+ and MET1RES
+
+ layer m1 MET1,MET1TXT
+ and-not MET1RES
+ labels MET1
+ labels MET1TXT port
+
  layer ndc CONT
  and DIFF
  and NPLUS
@@ -830,23 +838,11 @@ style  import
  grow 145
  shrink 140
 
- layer rm1 MET1
- and MET1RES
-
- layer m1 MET1,MET1TXT
- and-not MET1RES
- labels MET1
- labels MET1TXT port
-
  layer obsm1 M1BLOCK
  labels M1BLOCK
 
  layer fillm1 M1FILL
  labels M1FILL
-
- layer m2c VIA1
- grow 130
- shrink 130
 
  layer rm2 MET2
  and MET2RES
@@ -855,6 +851,10 @@ style  import
  and-not MET2RES
  labels MET2
  labels MET2TXT port
+
+ layer m2c VIA1
+ grow 130
+ shrink 130
 
  layer obsm2 M2BLOCK
  labels M2BLOCK
