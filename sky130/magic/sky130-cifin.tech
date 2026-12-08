@@ -1258,13 +1258,6 @@ style  sky130 variants (),(vendor)
 #endif (RERAM)
  grow 50
 
- layer m2c m2cbase
- grow 30
- shrink 30
- shrink 130
- grow 130
- or m2cbase
-
  layer m2 MET2,MET2TXT,MET2PIN
  and-not MET2RES,MET2SHORT
  labels MET2
@@ -1275,19 +1268,19 @@ style  sky130 variants (),(vendor)
  and MET2RES,MET2SHORT
  labels MET2RES,MET2SHORT
 
+ layer m2c m2cbase
+ grow 30
+ shrink 30
+ shrink 130
+ grow 130
+ or m2cbase
+
  layer m2fill MET2FILL
  or MET2FILLALT
  labels MET2FILL,MET2FILLALT
 
  templayer m3cbase VIA2
  grow 40
-
- layer m3c m3cbase
- grow 60
- shrink 60
- shrink 140 
- grow 140
- or m3cbase
 
  layer m3 MET3,MET3TXT,MET3PIN
  and-not MET3RES,MET3SHORT
@@ -1298,6 +1291,13 @@ style  sky130 variants (),(vendor)
  layer rm3 MET3
  and MET3RES,MET3SHORT
  labels MET3RES,MET3SHORT
+
+ layer m3c m3cbase
+ grow 60
+ shrink 60
+ shrink 140 
+ grow 140
+ or m3cbase
 
  layer m3fill MET3FILL
  or MET3FILLALT
@@ -1311,13 +1311,6 @@ style  sky130 variants (),(vendor)
 #endif (MIM)
  grow 60
 
- layer via3 via3base
- grow 40
- shrink 40
- shrink 160
- grow 160
- or via3base
-
  layer m4 MET4,MET4TXT,MET4PIN
  and-not MET4RES,MET4SHORT
  labels MET4
@@ -1327,6 +1320,13 @@ style  sky130 variants (),(vendor)
  layer rm4 MET4
  and MET4RES,MET4SHORT
  labels MET4RES,MET4SHORT
+
+ layer via3 via3base
+ grow 40
+ shrink 40
+ shrink 160
+ grow 160
+ or via3base
 
  layer m4fill MET4FILL
  or MET4FILLALT
