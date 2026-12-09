@@ -126,6 +126,13 @@ drc
  surround *mvpdiff,*mvpdiode,hvpfet,mvpfet,mvpcap dnwell 1100 absence_okay \
 	"Deep N-well overlap of P-Diffusion < %d (DF.4e)"
 
+ spacing dnwell *psd,*mvpsd,*pdiff,*mvpdiff 2500 surround_ok \
+	"Deep N-well spacing to P-diffusion < %d (DF.18)"
+ spacing dnwell *nsd,*ndiff 3200 surround_ok \
+	"Deep N-well spacing to N-diffusion < %d (DF.19_LV)"
+ spacing dnwell *mvnsd,*mvndiff 3280 surround_ok \
+	"Deep N-well spacing to MV N-diffusion < %d (DF.19_MV)"
+
  # Require enough diffusion width between a diffusion contact and a butted
  # tap to satisfy CO.5a and CO.5b
  edge4way *nsd,*mvnsd (*pdiff,*mvpdiff)/a 95 ~(pdc,mvpdc)/a ~(*nsd,*mvnsd)/a 95 \
