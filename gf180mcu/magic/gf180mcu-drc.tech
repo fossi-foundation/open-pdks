@@ -306,6 +306,9 @@ variants (fast),(full)
  widespacing allm1,obsm1 10005 allm1,obsm1  300 touching_ok \
 	"Metal1 > 10um spacing to unrelated m1 < %d (M1.2b)"
 
+variants (full)
+ maxwidth allm1 30000 bend_ok "Metal1 maximum width without slots < %d (MSLOT1.1)"
+
 variants *
 
 #--------------------------------------------------
@@ -333,6 +336,9 @@ variants *
 variants (fast),(full)
  widespacing allm2,obsm2 10005 allm2,obsm2  300 touching_ok \
 	"Metal2 > 10um spacing to unrelated m2 < %d (M2.2b)"
+
+variants (full)
+ maxwidth allm2 30000 bend_ok "Metal2 maximum width without slots < %d (MSLOT2.1)"
 
 variants *
 
@@ -388,6 +394,9 @@ variants (fast),(full)
  widespacing allm3,obsm3 10005 allm3,obsm3  500 touching_ok \
 	"Metal3 > %c spacing to unrelated m3 < %d (MT.2b)"
 #endif (!(THICK3UMET || THICKMET1P1 || THICKMET0P9))
+variants (full)
+ maxwidth allm3 30000 bend_ok "Metal3 maximum width without slots < %d (MSLOTMT.1)"
+
 #else (!METALS3)
  surround v2/m3 *m3 50 30 directional \
 	"Metal3 overlap of Via2 < %d in one direction (V2.4i - V2.4)"
@@ -399,6 +408,10 @@ variants (fast),(full)
 variants (fast),(full)
  widespacing allm3,obsm3 10005 allm3,obsm3  300 touching_ok \
 	"Metal3 > %c spacing to unrelated m3 < %d (M3.2b)"
+
+variants (full)
+ maxwidth allm3 30000 bend_ok "Metal3 maximum width without slots < %d (MSLOT3.1)"
+
 #endif (!METALS3)
 
 variants *
@@ -454,6 +467,9 @@ variants (fast),(full)
  widespacing allm4,obsm4 10005 allm4,obsm4  500 touching_ok \
 	"Metal4 > %c spacing to unrelated m4 < %d (MT.2b)"
 #endif (!(THICK3UMET || THICKMET1P1 || THICKMET0P9))
+variants (full)
+ maxwidth allm4 30000 bend_ok "Metal4 maximum width without slots < %d (MSLOTMT.1)"
+
 #else (!METALS4)
  surround v3/m4 *m4 50 30 directional \
 	"Metal4 overlap of Via3 < %d in one direction (V3.4i - V3.4)"
@@ -465,6 +481,10 @@ variants (fast),(full)
 variants (fast),(full)
  widespacing allm4,obsm4 10005 allm4,obsm4  300 touching_ok \
 	"Metal4 > %c spacing to unrelated m4 < %d (M4.2b)"
+
+variants (full)
+ maxwidth allm4 30000 bend_ok "Metal4 maximum width without slots < %d (MSLOT4.1)"
+
 #endif (!METALS4)
 
 variants *
@@ -521,6 +541,9 @@ variants (fast),(full)
  widespacing allm5,obsm5 10005 allm5,obsm5  500 touching_ok \
 	"Metal5 > %c spacing to unrelated m5 < %d (MT.2b)"
 #endif (!(THICK3UMET || THICKMET1P1 || THICKMET0P9))
+variants (full)
+ maxwidth allm5 30000 bend_ok "Metal5 maximum width without slots < %d (MSLOTMT.1)"
+
 #else (!METALS5)
  surround v4/m4 *m4 50 30 directional \
 	"Metal4 overlap of Via4 < %d in one direction (V4.3i - V4.3)"
@@ -534,6 +557,9 @@ variants (fast),(full)
 variants (fast),(full)
  widespacing allm5,obsm5 10005 allm5,obsm5  300 touching_ok \
 	"Metal5 > %c spacing to unrelated m5 < %d (M5.2b)"
+
+variants (full)
+ maxwidth allm5 30000 bend_ok "Metal5 maximum width without slots < %d (MSLOT5.1)"
 
 #endif (!METALS5)
 
@@ -592,6 +618,9 @@ variants (fast),(full)
 variants (fast),(full)
  widespacing allmtp,obsmtp 10005 allmtp,obsmtp  500 touching_ok \
 	"Top Metal > %c spacing to unrelated Top Metal < %d (MT.2b)"
+
+variants (full)
+ maxwidth allmtp 30000 bend_ok "Top Metal maximum width without slots < %d (MSLOTMT.1)"
 
 #endif (!(THICKMET3P0 || THICKMET1P1 || THICKMET0P9))
 variants *
