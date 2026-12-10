@@ -406,7 +406,8 @@ variants (fast),(full)
 	"Metal3 > %c spacing to unrelated m3 < %d (MT.2b)"
 #endif (!(THICK3UMET || THICKMET1P1 || THICKMET0P9))
 variants (full)
- maxwidth allm3 30000 bend_ok "Metal3 maximum width without slots < %d (MSLOTMT.1)"
+ cifmaxwidth top_metal_no_pad 30000 bend_ok \
+	"Metal3 maximum width without slots < %d (MSLOTMT.1)"
 
 #else (!METALS3)
  surround v2/m3 *m3 50 30 directional \
@@ -479,7 +480,8 @@ variants (fast),(full)
 	"Metal4 > %c spacing to unrelated m4 < %d (MT.2b)"
 #endif (!(THICK3UMET || THICKMET1P1 || THICKMET0P9))
 variants (full)
- maxwidth allm4 30000 bend_ok "Metal4 maximum width without slots < %d (MSLOTMT.1)"
+ cifmaxwidth top_metal_no_pad 30000 bend_ok \
+	"Metal4 maximum width without slots < %d (MSLOTMT.1)"
 
 #else (!METALS4)
  surround v3/m4 *m4 50 30 directional \
@@ -553,7 +555,8 @@ variants (fast),(full)
 	"Metal5 > %c spacing to unrelated m5 < %d (MT.2b)"
 #endif (!(THICK3UMET || THICKMET1P1 || THICKMET0P9))
 variants (full)
- maxwidth allm5 30000 bend_ok "Metal5 maximum width without slots < %d (MSLOTMT.1)"
+ cifmaxwidth top_metal_no_pad 30000 bend_ok \
+	"Metal5 maximum width without slots < %d (MSLOTMT.1)"
 
 #else (!METALS5)
  surround v4/m4 *m4 50 30 directional \
@@ -631,7 +634,8 @@ variants (fast),(full)
 	"Top Metal > %c spacing to unrelated Top Metal < %d (MT.2b)"
 
 variants (full)
- maxwidth allmtp 30000 bend_ok "Top Metal maximum width without slots < %d (MSLOTMT.1)"
+ cifmaxwidth top_metal_no_pad 30000 bend_ok \
+	"Top Metal maximum width without slots < %d (MSLOTMT.1)"
 
 #endif (!(THICKMET3P0 || THICKMET1P1 || THICKMET0P9))
 variants *

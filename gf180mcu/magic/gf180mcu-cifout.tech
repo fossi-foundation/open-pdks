@@ -1149,4 +1149,21 @@ style drc
  and-not mim_bottom_plate
  # If anything remains, not enough surround
 
+ # For metal maximum width without slots on top metal, remove
+ # all metal under pads (passivation cut)
+
+#ifdef METALS3
+ templayer top_metal_no_pad allm3
+#endif
+#ifdef METALS4
+ templayer top_metal_no_pad allm4
+#endif
+#ifdef METALS5
+ templayer top_metal_no_pad allm5
+#endif
+#ifdef METALS6
+ templayer top_metal_no_pad allmt
+#endif
+ and-not glass
+
 end
