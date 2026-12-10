@@ -466,6 +466,14 @@ if backend_flow = CU
   li.interacting(li.and(m1).not(mcon).with_holes(11,100)).enclosing(mcon, 0.3, euclidian).output("ct.irdrop.2", "ct.irdrop.2 : min. li enclsoure of 11..100 mcon : 0.3um")
 end
 
+# Check spacing on the metal itself. Splitting the polygons at the
+# wide/narrow boundary would create facing edges with zero separation.
+# Include attached extensions only within the rule distance of wide metal.
+def wide_metal_spacing(metal, huge, distance)
+  attached = metal.and(huge.sized(distance)).merged.interacting(huge)
+  metal.merged.space(distance, euclidian).interacting(attached)
+end
+
 #   m1
 m1.width(0.14, euclidian).output("m1.1", "m1.1 : min. m1 width : 0.14um")
 
@@ -474,7 +482,7 @@ non_huge_m1 = m1 - huge_m1
 
 non_huge_m1.space(0.14, euclidian).output("m1.2", "m1.2 : min. m1 spacing : 0.14um")
 
-(huge_m1.separation(non_huge_m1, 0.28, euclidian) + huge_m1.space(0.28, euclidian)).output("m1.3ab", "m1.3ab : min. 3um.m1 spacing m1 : 0.28um")
+wide_metal_spacing(m1, huge_m1, 0.28).output("m1.3ab", "m1.3ab : min. 3um.m1 spacing m1 : 0.28um")
 
 not_in_cell6 = layout(source.cell_obj).select("-s8cell_ee_plus_sseln_a", "-s8cell_ee_plus_sseln_b", "-s8cell_ee_plus_sselp_a", "-s8cell_ee_plus_sselp_b", "-s8fpls_pl8", "-s8fs_cmux4_fm")
 not_in_cell6_m1 = not_in_cell6.input(m1_wildcard)
@@ -531,7 +539,7 @@ non_huge_m2 = m2 - huge_m2
 
 non_huge_m2.space(0.14, euclidian).output("m2.2", "m2.2 : min. m2 spacing : 0.14um")
 
-(huge_m2.separation(non_huge_m2, 0.28, euclidian) + huge_m2.space(0.28, euclidian)).output("m2.3ab", "m2.3ab : min. 3um.m2 spacing m2 : 0.28um")
+wide_metal_spacing(m2, huge_m2, 0.28).output("m2.3ab", "m2.3ab : min. 3um.m2 spacing m2 : 0.28um")
 
 # rule m2.3c not coded
 m2.with_area(0..0.0676).output("m2.6", "m2.6 : min. m2 area : 0.0676um²")
@@ -579,7 +587,7 @@ non_huge_m3 = m3 - huge_m3
 
 non_huge_m3.space(0.3, euclidian).output("m3.2", "m3.2 : min. m3 spacing : 0.3um")
 
-(huge_m3.separation(non_huge_m3, 0.4, euclidian) + huge_m3.space(0.4, euclidian)).output("m3.3ab", "m3.3ab : min. 3um.m3 spacing m3 : 0.4um")
+wide_metal_spacing(m3, huge_m3, 0.4).output("m3.3ab", "m3.3ab : min. 3um.m3 spacing m3 : 0.4um")
 
 # rule m3.3c not coded
 m3.with_area(0..0.24).output("m3.6", "m3.6 : min. m3 area : 0.24um²")
@@ -627,7 +635,7 @@ non_huge_m4 = m4 - huge_m4
 
 non_huge_m4.space(0.3, euclidian).output("m4.2", "m4.2 : min. m4 spacing : 0.3um")
 
-(huge_m4.separation(non_huge_m4, 0.4, euclidian) + huge_m4.space(0.4, euclidian)).output("m4.5ab", "m4.5ab : min. 3um.m4 spacing m4 : 0.4um")
+wide_metal_spacing(m4, huge_m4, 0.4).output("m4.5ab", "m4.5ab : min. 3um.m4 spacing m4 : 0.4um")
 
 m4.with_area(0..0.24).output("m4.4", "m4.4 : min. m4 area : 0.24um²")
 via3.not(m4).output("m4.via3", "m4.via3 : m4 must enclose via3")
