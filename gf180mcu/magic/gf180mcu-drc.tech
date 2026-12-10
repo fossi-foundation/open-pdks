@@ -140,6 +140,17 @@ drc
  edge4way *psd,*mvpsd (*ndiff,*mvndiff)/a 95 ~(ndc,mvndc)/a ~(*psd,*mvpsd)/a 95 \
 	"Contact spacing to butted tap edge < %d (CO.5a)"
 
+ # PP.3a, PP.3b, NP.3a, NP.3b:  These are not measured directly but by
+ # diffusion-to-diffusion measurements.  If ndiff/diff is measured to ndiff/pdiff,
+ # then an nwell boundary in between is implied.  If the nwell is separated by
+ # or overlaps by 0.43, then the minimum distance of 0.32 cannot be reached,
+ # so only the < 0.43um case applies here.
+
+ spacing *ndiff,*mvndiff *pdiff,*mvpdiff 320 touching_illegal \
+	"N-Diffusion to P-Diffusion spacing < %d (NP/PP.5b + NP/PP.3a/b)"
+ spacing *nsd,*mvnsd *psd,*mvpsd 320 touching_illegal \
+	"N-Ohmic to P-Ohmic spacing < %d (NP/PP.5b + NP/PP.3a/b)"
+
  variants (full)
  # Use CIF-DRC rule to ensure that at least one exists.
  cifmaxwidth missing_nwell 0 bend_illegal \
