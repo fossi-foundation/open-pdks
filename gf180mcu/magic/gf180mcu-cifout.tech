@@ -134,9 +134,8 @@ style gdsii
 	bloat-all hires,mvhires *poly
 	and-not hires,mvhires
 
- layer SBLK
+ templayer sblock_res
 	bloat-or hires,mvhires * 280 poly 100
- 	calma 	49 0
 #endif (HRPOLY1K)
 
  # rnps         requires NPLUS surround 0.18um
@@ -247,6 +246,11 @@ style gdsii
 # generated.
 #------------------------------------------------------
 
+ # DUALGATE completely covers deep nwell
+ templayer dualgate_nwell
+	bloat-all alldiffmv dnwell
+	grow 500
+
  layer DUALGATE
 	# NOTE:  This rule requires satisfying PL.19;  poly cannot
 	# cross a DUALGATE boundary.
@@ -256,17 +260,10 @@ style gdsii
 	# Rule DV.6 (DUALGATE around diff, LV substrate tap excepted)
 	bloat-or allndiffmv * 240 *psd 0
 	bloat-or allpdiffmv * 240 *nsd 0
+	or dualgate_nwell
 	grow 219
 	shrink 219
 	mask-hints DUALGATE
-	calma 55 0
-
- # DUALGATE completely covers deep nwell
- layer DUALGATE
-	bloat-all alldiffmv dnwell
-	grow 500
-	grow 219
-	shrink 219
 	calma 55 0
 
 #-----------------------------------------------------
@@ -279,6 +276,7 @@ style gdsii
 	grow 260
 	grow 309
 	shrink 309
+	mask-hints NAT
 	calma 5 0
 
 #-----------------------------------------------------
@@ -293,6 +291,7 @@ style gdsii
 	bloat-all mvnfet,mvpfet,srammvnfet,srammvpfet \
 		*mvndiff,*mvpdiff,mvndiffres,mvpdiffres,*mvnsd,*mvpsd
 	grow 100
+	mask-hints FET5VDEF
 	calma 112 1
 
 #-----------------------------------------------------
@@ -639,6 +638,11 @@ style gdsii
 
 	# Handle poly resistors
 	bloat-or allpolysblkres * 0 space/a 280
+
+#ifdef (HRPOLY1K)
+	# Merge in high-value poly resistors here
+	or sblock_res
+#endif (HRPOLY1K)
 
 	# Merging or nearby zones
  	grow 	215
@@ -1069,30 +1073,30 @@ style drc
  repeat 3
  grow 280
 #ifdef METALS3
- and-not *m2,*mim
+ and *m2,*mim
 #endif
 #ifdef METALS4
- and-not *m3,*mim
+ and *m3,*mim
 #endif
 #ifdef METALS5
- and-not *m4,*mim
+ and *m4,*mim
 #endif
 #ifdef METALS6
- and-not *m5,*mim
+ and *m5,*mim
 #endif
  endrepeat
  grow 220
 #ifdef METALS3
- and-not *m2,*mim
+ and *m2,*mim
 #endif
 #ifdef METALS4
- and-not *m3,*mim
+ and *m3,*mim
 #endif
 #ifdef METALS5
- and-not *m4,*mim
+ and *m4,*mim
 #endif
 #ifdef METALS6
- and-not *m5,*mim
+ and *m5,*mim
 #endif
 
  templayer mim_bottom_plate_all
