@@ -43,7 +43,7 @@ PDK variants differ from one another, for example, by using a different metal st
 | PDK family | PDK variant                                |
 |------------|--------------------------------------------|
 | sky130     | sky130A, sky130B                           |
-| gf180mcu   | gf180mcuA, gf180mcuB, gf180mcuD, gf180mcuD |
+| gf180mcu   | gf180mcuA, gf180mcuB, gf180mcuC, gf180mcuD |
 | ...        | ...                                        |
 
 The PDK variant is an extension of the PDK family name.
