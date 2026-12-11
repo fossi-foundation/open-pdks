@@ -732,7 +732,7 @@ connect
 #ifdef METALS5 || METALS6
   *m5	*m5
 #endif (METALS5 || METALS6)
-#ifdef METAL6
+#ifdef METALS6
   *mtp	*mtp
 #endif (METALS6)
 #ifdef MIM
