@@ -392,7 +392,7 @@ style gdsii
 	labels	fillm2
 	calma	36 4
 
-#ifdef METALS3 || METALA4 || METALS5 || METALS6
+#ifdef METALS3 || METALS4 || METALS5 || METALS6
 #-----------------------------------------------------
 # VIA2
 #-----------------------------------------------------
@@ -435,7 +435,7 @@ style gdsii
  layer M3FILL   fillm3
 	labels	fillm3
 	calma	42 4
-#endif (METALS3 || METALA4 || METALS5 || METALS6)
+#endif (METALS3 || METALS4 || METALS5 || METALS6)
 
 #ifdef METALS4 || METALS5 || METALS6
 #-----------------------------------------------------
