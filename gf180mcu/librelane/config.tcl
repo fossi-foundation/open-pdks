@@ -45,7 +45,7 @@ max_ff_n40C_5v50 \
 
 set ::env(DEFAULT_CORNER) "nom_tt_025C_5v00"
 
-set ::env(TIMING_VIOLATION_CORNERS) "*tt*"
+set ::env(TIMING_VIOLATION_CORNERS) "*"
 
 # Technology LEF
 set ::env(TECH_LEFS) [dict create]
