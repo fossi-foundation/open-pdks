@@ -34,7 +34,7 @@ def remove_specify(vfile, outfile):
     # case that has been seen seems to work under the assumption that leading
     # whitespace is ignored up to the amount used by the last indentation.
 
-    vlines = re.sub(r'\\\\\n[ \t]*', '', vtext)
+    vlines = re.sub(r'\\\n[ \t]*', '', vtext)
 
     specrex = re.compile(r'\n[ \t]*specify[ \t\n]+')
     endspecrex = re.compile(r'\n[ \t]*endspecify')

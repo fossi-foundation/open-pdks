@@ -445,7 +445,7 @@ def vfilefilter(vfile):
     # case that has been seen seems to work under the assumption that leading
     # whitespace is ignored up to the amount used by the last indentation.
 
-    vlines = re.sub(r'\\\\\n[ \t]*', '', vtext)
+    vlines = re.sub(r'\\\n[ \t]*', '', vtext)
 
     if vlines != vtext:
         # File contents have been modified, so if this file was a symbolic
