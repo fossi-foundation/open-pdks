@@ -1845,12 +1845,12 @@ proc sky130::mos_check {device parameters} {
 	  } elseif {$xext > 30.0 && $nf > 1} {
 	     incr nf -1
 	  } elseif {$yext > 30.0} {
-	     set w 29
+	     set w [expr {30 - 2 * $clearance}]
 	     puts -nonewline stderr "Transistor width must be < 29 um"
 	     puts stderr " to avoid tap spacing violation."
 	     dict set parameters w $w
 	  } elseif {$xext > 30.0} {
-	     set l 29
+	     set l [expr {30 - 2 * $clearance}]
 	     puts -nonewline stderr "Transistor length must be < 29 um"
 	     puts stderr " to avoid tap spacing violation."
 	     dict set parameters l $l
