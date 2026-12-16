@@ -85,26 +85,26 @@ Introduction:
     new file formats.
 
     Current EDA tools supported in this version of open-pdks:
-	Tool	    Directory name
+	Tool        Directory name
 	--------------------------
 	ngspice	    ngspice
-	magic	    magic
-	netgen	    netgen
+	magic       magic
+	netgen      netgen
 	klayout	    klayout
-	qflow	    qflow
+	qflow       qflow
 	librelane   librelane
 
     Current IP library file formats supported in this version of open-pdks*:
-	Format	    Directory name
+	Format    Directory name
 	--------------------------
-	CDL	    cdl
-	SPICE	    spice
-	magic	    mag, maglef
-	LEF	    lef, techlef
-	GDS	    gds
-	verilog	    verilog
-	liberty	    lib
-	PDF**	    doc
+	CDL       cdl
+	SPICE     spice
+	magic     mag, maglef
+	LEF	      lef, techlef
+	GDS	      gds
+	verilog	  verilog
+	liberty	  lib
+	PDF**     doc
 
 	(* "Supported" meaning expected/handled by conversion scripts;
 	   as noted, the install is very general purpose and any name
