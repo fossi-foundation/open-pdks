@@ -21,7 +21,7 @@ prefixtypes = {
 	"n": 1E-9,  "nano" : 1E-9,  "ppb": 1E-9,
 	"p": 1E-12, "pico" : 1E-12, "ppt": 1E-12,
 	"f": 1E-15, "femto": 1E-15,
-	"a": 1E-18, "atto" : 1E-15,
+	"a": 1E-18, "atto" : 1E-18,
 }
 
 # set of known unit types, including some with suffixes, along with a
