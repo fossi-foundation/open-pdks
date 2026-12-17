@@ -1617,14 +1617,6 @@ digital-hd-%:
 			filter=custom/scripts/inc_verilog.py \
 			sort=../common/sort_pdkfiles.py \
 		-library digital sky130_fd_sc_hd 2>&1 | tee -a ${SKY130$*}_make.log
-	# Add a maskhint set for the tap cell .mag view to prevent problems writing
-	# when writing NSDM and PSDM to GDS during hierarchical adjustments.
-	${ADDPROP} ${STAGING_PATH}/${SKY130$*} sky130_fd_sc_hd \
-		sky130_fd_sc_hd__tapvpwrvgnd_1 \
-		"MASKHINTS_PSDM 0 38 92 195" -mag
-	${ADDPROP} ${STAGING_PATH}/${SKY130$*} sky130_fd_sc_hd \
-		sky130_fd_sc_hd__tapvpwrvgnd_1 \
-		"MASKHINTS_NSDM 0 279 92 506" -mag
 	# Quick solution to extraction issue---connect VNB label pwell to rest
 	${ADDLAYER} ${STAGING_PATH}/${SKY130$*} sky130_fd_sc_hd \
 		sky130_fd_sc_hd__a21bo_1 \
