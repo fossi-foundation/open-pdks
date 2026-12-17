@@ -555,7 +555,6 @@ endif
 
 # The script(s) below are used for custom changes to the vendor PDK files
 ADDPROP = ../common/insert_property.py -std_format
-ADDLAYER = ../common/insert_layer.py -std_format
 
 # List the EDA tools to install local setup files for
 TOOLS = 
@@ -1617,10 +1616,6 @@ digital-hd-%:
 			filter=custom/scripts/inc_verilog.py \
 			sort=../common/sort_pdkfiles.py \
 		-library digital sky130_fd_sc_hd 2>&1 | tee -a ${SKY130$*}_make.log
-	# Quick solution to extraction issue---connect VNB label pwell to rest
-	${ADDLAYER} ${STAGING_PATH}/${SKY130$*} sky130_fd_sc_hd \
-		sky130_fd_sc_hd__a21bo_1 \
-		pwell "29 17 69 157" -mag
 
 digital-hdll-%:
 	# Install all SkyWater digital standard cells.

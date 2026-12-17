@@ -455,7 +455,6 @@ endif
 # The script(s) below are used for custom changes to the vendor PDK files
 PORTORDER = ../common/port_order.py -std_format
 ADDPROP = ../common/insert_property.py -std_format
-ADDLAYER = ../common/insert_layer.py -std_format
 REMOVELAB = ../common/remove_label.py -std_format
 
 # List the EDA tools to install local setup files for
