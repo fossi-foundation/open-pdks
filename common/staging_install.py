@@ -95,7 +95,7 @@ def makeuserwritable(filepath):
 
 def filter_recursive(tooldir, stagingdir, finaldir):
     # Add any non-ASCII file types here
-    bintypes = ['.gds', '.gds2', '.gdsii', '.png', '.swp']
+    bintypes = ['.gds', '.gds2', '.gdsii', '.png', '.swp', '.gz']
 
     # Also do substitutions on strings containing the stagingdir parent
     # directory (replace with the finaldir parent directory).
@@ -129,15 +129,14 @@ def filter_recursive(tooldir, stagingdir, finaldir):
     total = 0
 
     for file in toolfiles:
-        # Do not attempt to do text substitutions on a binary file!
-        if os.path.splitext(file)[1] in bintypes:
-            continue
-
         filepath = tooldir + '/' + file
         if os.path.islink(filepath):
             continue
         elif os.path.isdir(filepath):
             total += filter_recursive(filepath, stagingdir, finaldir)
+        elif os.path.splitext(file)[1] in bintypes:
+            # Do not attempt to do text substitutions on a binary file!
+            continue
         else:
             with open(filepath, 'r', encoding='utf-8', errors='replace') as ifile:
                 try:
@@ -145,9 +144,6 @@ def filter_recursive(tooldir, stagingdir, finaldir):
                 except UnicodeDecodeError:
                     print('Failure to read file ' + filepath + '; non-ASCII content.')
                     continue
-
-            # Make sure this file is writable (as the original may not be)
-            makeuserwritable(filepath)
 
             # For cases in which the target is in the home directory, make
             # the PDK more portable by replacing the home directory with the
@@ -159,22 +155,32 @@ def filter_recursive(tooldir, stagingdir, finaldir):
             istcl = True if fext.endswith('rc') else False
 
             modified = False
-            with open(filepath, 'wb') as ofile:
-                for line in flines:
-                    if isshell:
-                        newline = line.replace(stagingdir, shfinaldir)
-                        newline = newline.replace(stagingparent, shlocalparent)
-                    elif istcl:
-                        newline = line.replace(stagingdir, tclfinaldir)
-                        newline = newline.replace(stagingparent, tcllocalparent)
-                    else:
-                        newline = line.replace(stagingdir, finaldir)
-                        newline = newline.replace(stagingparent, localparent)
-                    ofile.write(newline.encode('utf-8'))
-                    if newline != line:
-                        modified = True
+            newlines = []
+            for line in flines:
+                if isshell:
+                    newline = line.replace(stagingdir, shfinaldir)
+                    newline = newline.replace(stagingparent, shlocalparent)
+                elif istcl:
+                    newline = line.replace(stagingdir, tclfinaldir)
+                    newline = newline.replace(stagingparent, tcllocalparent)
+                else:
+                    newline = line.replace(stagingdir, finaldir)
+                    newline = newline.replace(stagingparent, localparent)
+                newlines.append(newline)
+                if newline != line:
+                    modified = True
+
+            # Only write the file back if something was substituted.  The
+            # file was read with errors='replace', so writing back a file
+            # that is not valid UTF-8 would replace every undecodable byte
+            # with U+FFFD and corrupt it.
 
             if modified:
+                # Make sure this file is writable (as the original may not be)
+                makeuserwritable(filepath)
+                with open(filepath, 'wb') as ofile:
+                    for newline in newlines:
+                        ofile.write(newline.encode('utf-8'))
                 total += 1
     return total
 
