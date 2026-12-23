@@ -95,7 +95,7 @@ def makeuserwritable(filepath):
 
 def filter_recursive(tooldir, stagingdir, finaldir):
     # Add any non-ASCII file types here
-    bintypes = ['.gds', '.gds2', '.gdsii', '.png', '.swp']
+    bintypes = ['.gds', '.gds2', '.gdsii', '.png', '.swp', '.pdf', '.gz']
 
     # Also do substitutions on strings containing the stagingdir parent
     # directory (replace with the finaldir parent directory).
@@ -129,25 +129,27 @@ def filter_recursive(tooldir, stagingdir, finaldir):
     total = 0
 
     for file in toolfiles:
-        # Do not attempt to do text substitutions on a binary file!
-        if os.path.splitext(file)[1] in bintypes:
-            continue
-
         filepath = tooldir + '/' + file
         if os.path.islink(filepath):
             continue
         elif os.path.isdir(filepath):
             total += filter_recursive(filepath, stagingdir, finaldir)
+        elif os.path.splitext(file)[1] in bintypes:
+            # Do not attempt to do text substitutions on known binary files!
+            continue
         else:
-            with open(filepath, 'r', encoding='utf-8', errors='replace') as ifile:
+            with open(filepath, 'r', encoding='utf-8', errors='surrogateescape', newline='') as ifile:
                 try:
                     flines = ifile.readlines()
                 except UnicodeDecodeError:
+                    # NOTE:  The "errors" argument in open() prevents this exception
+                    # from ever being raised.  Currently no known binary types other
+                    # than those in the list above are copied as part of a PDK.  If
+                    # that ever causes a file to be mangled, either the binary-file
+                    # detection can be improved or else the list of known binary
+                    # types can just be appended again.
                     print('Failure to read file ' + filepath + '; non-ASCII content.')
                     continue
-
-            # Make sure this file is writable (as the original may not be)
-            makeuserwritable(filepath)
 
             # For cases in which the target is in the home directory, make
             # the PDK more portable by replacing the home directory with the
@@ -156,25 +158,35 @@ def filter_recursive(tooldir, stagingdir, finaldir):
 
             fext = os.path.splitext(filepath)[1]
             isshell = True if fext == '.sh' else False
-            istcl = True if fext.endswith('rc') else False
+            istcl = fext in ('.magicrc', '.xcircuitrc') or file == '.magicrc'
 
             modified = False
-            with open(filepath, 'wb') as ofile:
-                for line in flines:
-                    if isshell:
-                        newline = line.replace(stagingdir, shfinaldir)
-                        newline = newline.replace(stagingparent, shlocalparent)
-                    elif istcl:
-                        newline = line.replace(stagingdir, tclfinaldir)
-                        newline = newline.replace(stagingparent, tcllocalparent)
-                    else:
-                        newline = line.replace(stagingdir, finaldir)
-                        newline = newline.replace(stagingparent, localparent)
-                    ofile.write(newline.encode('utf-8'))
-                    if newline != line:
-                        modified = True
+            newlines = []
+            for line in flines:
+                if isshell:
+                    newline = line.replace(stagingdir, shfinaldir)
+                    newline = newline.replace(stagingparent, shlocalparent)
+                elif istcl:
+                    newline = line.replace(stagingdir, tclfinaldir)
+                    newline = newline.replace(stagingparent, tcllocalparent)
+                else:
+                    newline = line.replace(stagingdir, finaldir)
+                    newline = newline.replace(stagingparent, localparent)
 
+                newlines.append(newline)
+                if newline != line:
+                    modified = True
+
+            # Only write back if something was substituted
             if modified:
+
+                # Make sure this file is writable (as the original may not be)
+                makeuserwritable(filepath)
+                with open(filepath, 'wb') as ofile:
+                    for line in newlines:
+                        # "surrogateescape" preserves non-UTF-8 content.
+                        ofile.write(line.encode('utf-8', errors='surrogateescape'))
+
                 total += 1
     return total
 
