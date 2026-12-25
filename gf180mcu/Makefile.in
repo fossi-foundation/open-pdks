@@ -903,10 +903,20 @@ klayout-%: ${GF180MCU_PV_PATH} ${GF180MCU_PR_PATH}
 	cp -rp ${GF180MCU_PR_PATH}/cells/klayout/scripts/* \
 		${KLAYOUT_STAGING_$*}/tech/scripts
 
-xcircuit-%:
+xcircuit-%: xcircuit/${TECH}.xcircuitrc
 	rm -rf ${XCIRCUIT_STAGING_$*}
 	mkdir -p ${XCIRCUITTOP_STAGING_$*}
 	mkdir -p ${XCIRCUIT_STAGING_$*}
+	rm -f ${XCIRCUIT_STAGING_$*}/*.lps
+	rm -f ${XCIRCUIT_STAGING_$*}/${GF180MCU$*}.xcircuitrc
+	${CPP} ${GF180MCU$*_DEFS} xcircuit/ngspice.lps ${XCIRCUIT_STAGING_$*}/ngspice.lps
+	${CPP} ${GF180MCU$*_DEFS} xcircuit/gf180mcu_fd_pr.lps \
+		${XCIRCUIT_STAGING_$*}/gf180mcu_fd_pr.lps
+	for lib in gf180mcu_fd_sc_mcu7t5v0 gf180mcu_fd_sc_mcu9t5v0 gf180mcu_as_sc_mcu7t3v3 ; do \
+	    ${CPP} ${GF180MCU$*_DEFS} xcircuit/$$lib.lps ${XCIRCUIT_STAGING_$*}/$$lib.lps ; \
+	done
+	${CPP} ${GF180MCU$*_DEFS} xcircuit/${TECH}.xcircuitrc \
+		${XCIRCUIT_STAGING_$*}/${GF180MCU$*}.xcircuitrc
 
 xschem-%: ${GF180MCU_PR_PATH}
 	rm -rf ${XSCHEM_STAGING_$*}

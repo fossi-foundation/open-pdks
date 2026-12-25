@@ -1,0 +1,668 @@
+%! PostScript set of library objects for XCircuit
+%  Version: 3.10
+%  Library name is: gf180mcu_fd_pr
+%
+
+% Depend gf180mcu_fd_pr::PNPModel generic::arrowhead
+% Depend gf180mcu_fd_pr::NPNModel generic::arrowhead
+
+% XCircuitLib library objects
+/generic::arrowhead {
+% nonetwork
+begingate
+8 -28 beginpath
+3 -18 3 -15 0 0 curveto
+-3 -15 -3 -18 -8 -28 curveto
+-2 -26 2 -26 8 -28 curveto
+249 
+1.000 endpath
+endgate
+} def
+
+/gf180mcu_fd_pr::nMOS3term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 62 /p_xps1 16 /p_yps1 36 /p_xps2 16 
+/p_yps2 18 /@index (?) /@class (X) /@width (0.22u) /@length (0.28u) /@fingers 
+(1) /@mult (1) /@model (nfet_03v3) (lindex {nfet_03v3 nfet_03v3_dss} 0) pop 
+/@subs (VSS) >> begingate
+1 1.000 -44 -28 -44 28 2 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -44 0 -64 0 2 polygon
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(D) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @fingers ( nf=) @length ( l=) @width ( w=) 
+@model ( ) @subs ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 
+4 0.000 1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:n %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @fingers ( NF=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::nMOS4term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 46 /p_xps1 16 /p_yps1 20 /p_xps2 16 
+/p_yps2 -10 /@index (?) /@class (X) /@width (0.22u) /@length (0.28u) /@fingers 
+(1) /@mult (1) /@model (nfet_03v3) (lindex {nfet_03v3 nfet_03v3_dss} 0) pop >> 
+begingate
+1 1.000 -44 -28 -44 28 2 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -44 0 -64 0 2 polygon
+1 1.000 -32 0 32 0 2 polygon
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(D) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(B) {/Times-Roman cf} 2 4 0.000 1.000 32 0 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @fingers ( nf=) @length ( l=) @width ( w=) 
+@model (%pB ) ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:n %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @fingers ( NF=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::pMOS3term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 62 /p_xps1 16 /p_yps1 36 /p_xps2 16 
+/p_yps2 18 /@index (?) /@class (X) /@width (0.22u) /@length (0.28u) /@fingers 
+(1) /@mult (1) /@model (pfet_03v3) (lindex {pfet_03v3 pfet_03v3_dss} 0) pop 
+/@subs (VDD) >> begingate
+1 1.000 -44 -28 -44 28 2 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -60 0 -64 0 2 polygon
+1 1.000 -52 0 8 0.000 360.000 xcarc
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(D) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @fingers ( nf=) @length ( l=) @width ( w=) 
+@model ( ) @subs ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 
+4 0.000 1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:p %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @fingers ( NF=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::pMOS4term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 46 /p_xps1 16 /p_yps1 20 /p_xps2 16 
+/p_yps2 -10 /@index (?) /@class (X) /@width (0.22u) /@length (0.28u) /@fingers 
+(1) /@mult (1) /@model (pfet_03v3) (lindex {pfet_03v3 pfet_03v3_dss} 0) pop >> 
+begingate
+1 1.000 -44 -28 -44 28 2 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -60 0 -64 0 2 polygon
+1 1.000 -52 0 8 0.000 360.000 xcarc
+1 1.000 -32 0 32 0 2 polygon
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(D) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(B) {/Times-Roman cf} 2 4 0.000 1.000 32 0 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @fingers ( nf=) @length ( l=) @width ( w=) 
+@model (%pB ) ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:p %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @fingers ( NF=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::hvnMOS3term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 62 /p_xps1 16 /p_yps1 36 /p_xps2 16 
+/p_yps2 18 /@index (?) /@class (X) /@width (0.30u) /@length (0.60u) /@fingers 
+(1) /@mult (1) /@model (nfet_05v0) 
+(lindex {nfet_05v0 nfet_06v0 nfet_06v0_nvt nfet_06v0_dss} 0) pop /@subs (VSS) 
+>> begingate
+0.800 0.800 0.800 scb
+496 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+sce
+0 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -44 0 -64 0 2 polygon
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(D) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @fingers ( nf=) @length ( l=) @width ( w=) 
+@model ( ) @subs ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 
+4 0.000 1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:n %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @fingers ( NF=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::hvnMOS4term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 46 /p_xps1 16 /p_yps1 20 /p_xps2 16 
+/p_yps2 -10 /@index (?) /@class (X) /@width (0.30u) /@length (0.60u) /@fingers 
+(1) /@mult (1) /@model (nfet_05v0) 
+(lindex {nfet_05v0 nfet_06v0 nfet_06v0_nvt nfet_06v0_dss} 0) pop >> begingate
+0.800 0.800 0.800 scb
+496 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+sce
+0 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -44 0 -64 0 2 polygon
+1 1.000 -32 0 32 0 2 polygon
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(D) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(B) {/Times-Roman cf} 2 4 0.000 1.000 32 0 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @fingers ( nf=) @length ( l=) @width ( w=) 
+@model (%pB ) ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:n %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @fingers ( NF=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::hvpMOS3term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 62 /p_xps1 16 /p_yps1 36 /p_xps2 16 
+/p_yps2 18 /@index (?) /@class (X) /@width (0.30u) /@length (0.50u) /@fingers 
+(1) /@mult (1) /@model (pfet_05v0) 
+(lindex {pfet_05v0 pfet_06v0 pfet_06v0_dss} 0) pop /@subs (VDD) >> begingate
+0.800 0.800 0.800 scb
+496 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+sce
+0 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -60 0 -64 0 2 polygon
+1 1.000 -52 0 8 0.000 360.000 xcarc
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(D) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @fingers ( nf=) @length ( l=) @width ( w=) 
+@model ( ) @subs ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 
+4 0.000 1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:p %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @fingers ( NF=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::hvpMOS4term {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 46 /p_xps1 16 /p_yps1 20 /p_xps2 16 
+/p_yps2 -10 /@index (?) /@class (X) /@width (0.30u) /@length (0.50u) /@fingers 
+(1) /@mult (1) /@model (pfet_05v0) 
+(lindex {pfet_05v0 pfet_06v0 pfet_06v0_dss} 0) pop >> begingate
+0.800 0.800 0.800 scb
+496 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+sce
+0 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -60 0 -64 0 2 polygon
+1 1.000 -52 0 8 0.000 360.000 xcarc
+1 1.000 -32 0 32 0 2 polygon
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(D) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(B) {/Times-Roman cf} 2 4 0.000 1.000 32 0 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @fingers ( nf=) @length ( l=) @width ( w=) 
+@model (%pB ) ( %pD %pG %pS ) @index @class (spice:) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:p %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @fingers ( NF=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::nMOSasym {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 46 /p_xps1 16 /p_yps1 20 /p_xps2 16 
+/p_yps2 -10 /@index (?) /@class (X) /@width (25u) /@length (0.60u) /@fingers 
+(1) /@mult (1) >> begingate
+0.800 0.800 0.800 scb
+496 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+sce
+0 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -44 0 -64 0 2 polygon
+1 1.000 -32 0 32 0 2 polygon
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(D) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(B) {/Times-Roman cf} 2 4 0.000 1.000 32 0 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @fingers ( nf=) @length ( l=) @width ( w=) 
+(nfet_10v0_asym) (%pB ) ( %pD %pG %pS ) @index @class (spice:) 
+{/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:n %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark (nfet_10v0_asym) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 
+label
+0.647 0.165 0.165 scb
+mark @fingers ( NF=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::pMOSasym {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 46 /p_xps1 16 /p_yps1 20 /p_xps2 16 
+/p_yps2 -10 /@index (?) /@class (X) /@width (25u) /@length (0.60u) /@fingers 
+(1) /@mult (1) >> begingate
+0.800 0.800 0.800 scb
+496 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+sce
+0 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
+1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
+1 1.000 -60 0 -64 0 2 polygon
+1 1.000 -52 0 8 0.000 360.000 xcarc
+1 1.000 -32 0 32 0 2 polygon
+1.000 0.000 0.000 scb
+(G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(S) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(D) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(B) {/Times-Roman cf} 2 4 0.000 1.000 32 0 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @fingers ( nf=) @length ( l=) @width ( w=) 
+(pfet_10v0_asym) (%pB ) ( %pD %pG %pS ) @index @class (spice:) 
+{/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
+mark ( %x %y) @width ( ) @length (sim:p %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
+0.000 1.000 -244 -187 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark (pfet_10v0_asym) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 
+label
+0.647 0.165 0.165 scb
+mark @fingers ( NF=) @mult (M=) {CR} @length ( L=) @width (W=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::PNPModel {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 62 /p_xps1 16 /p_yps1 36 /p_xps2 16 
+/p_yps2 18 /@index (?) /@class (X) /@mult (1) /@model (pnp_10p00x10p00) 
+(lindex {pnp_10p00x10p00 pnp_05p00x05p00 pnp_10p00x00p42 pnp_05p00x00p42} 0) 
+pop >> begingate
+1 1.000 -48 0 -64 0 2 polygon
+1 1.000 -48 48 -48 -48 2 polygon
+1 1.000 0 48 -48 22 2 polygon
+1 1.000 0 48 0 64 2 polygon
+1 1.000 0 -48 -48 -22 2 polygon
+1 1.000 0 -48 0 -64 2 polygon
+1.000 241.557 -48 22 generic::arrowhead
+1.000 0.000 0.000 scb
+(C) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(E) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @model ( %pC %pB %pE ) @index @class (spice:) 
+{/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::NPNModel {
+<</p_jst 28 /p_rot 0 /p_xps 16 /p_yps 62 /p_xps1 16 /p_yps1 36 /p_xps2 16 
+/p_yps2 18 /@index (?) /@class (X) /@mult (1) /@model (npn_10p00x10p00) 
+(lindex {npn_10p00x10p00 npn_05p00x05p00 npn_00p54x16p00 npn_00p54x08p00 npn_00p54x04p00 npn_00p54x02p00} 0) 
+pop /@subs (VSS) >> begingate
+1 1.000 -48 0 -64 0 2 polygon
+1 1.000 -48 48 -48 -48 2 polygon
+1 1.000 0 48 -48 22 2 polygon
+1 1.000 0 48 0 64 2 polygon
+1 1.000 0 -48 -48 -22 2 polygon
+1 1.000 0 -48 0 -64 2 polygon
+1.000 120.000 0 -48 generic::arrowhead
+1.000 0.000 0.000 scb
+(C) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(B) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
+(E) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @model ( ) @subs ( %pC %pB %pE ) @index @class 
+(spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::PolyRes {
+<</p_jst 28 /p_rot 0 /p_xps 32 /p_yps 62 /p_xps1 32 /p_yps1 36 /p_xps2 32 
+/p_yps2 18 /@index (?) /@class (X) /@model (ppolyf_u) 
+(lindex {ppolyf_u ppolyf_u_1k ppolyf_u_1k_6p0 ppolyf_u_2k ppolyf_u_2k_6p0 ppolyf_u_3k ppolyf_s npolyf_u npolyf_s} 0) 
+pop /@subs (VSS) /@width (1u) /@length (10u) /@mult (1) /@value (3.500k) 
+(get_gf_res_value @length @width @model @mult) pop >> begingate
+1 1.000 0 64 0 36 2 polygon
+1 1.000 0 -64 0 -36 2 polygon
+1 1.000 0 -36 14 -30 -14 -18 14 -6 -14 6 14 18 -14 30 0 36 8 polygon
+1.000 0.000 0.000 scb
+(r1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(r0) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @length ( r_length=) @width ( r_width=) @model 
+( ) @subs ( %pr1 %pr0 ) @index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 
+1.000 -244 -139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {CR} @length ( L=) @width (W=) {CR} @value (R=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::DiffRes {
+<</p_jst 28 /p_rot 0 /p_xps 32 /p_yps 62 /p_xps1 32 /p_yps1 36 /p_xps2 32 
+/p_yps2 18 /@index (?) /@class (X) /@model (nplus_u) 
+(lindex {nplus_u nplus_s pplus_u pplus_s nwell} 0) pop /@subs (VSS) /@width 
+(1u) /@length (10u) /@mult (1) /@value (600.0) 
+(get_gf_res_value @length @width @model @mult) pop >> begingate
+1 1.000 0 64 0 36 2 polygon
+1 1.000 0 -64 0 -36 2 polygon
+1 1.000 0 -36 14 -30 -14 -18 14 -6 -14 6 14 18 -14 30 0 36 8 polygon
+1.000 0.000 0.000 scb
+(r1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(r0) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @length ( r_length=) @width ( r_width=) @model 
+( ) @subs ( %pr1 %pr0 ) @index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 
+1.000 -244 -139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {CR} @length ( L=) @width (W=) {CR} @value (R=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::MetalRes {
+<</p_jst 28 /p_rot 0 /p_xps 32 /p_yps 62 /p_xps1 32 /p_yps1 36 /p_xps2 32 
+/p_yps2 18 /@index (?) /@class (X) /@model (rm1) 
+(lindex {rm1 rm2 rm3 rm4 tm6k tm9k tm11k tm30k} 0) pop /@width (1u) /@length 
+(10u) /@mult (1) /@value (0.900) 
+(get_gf_res_value @length @width @model @mult) pop >> begingate
+1 1.000 0 64 0 36 2 polygon
+1 1.000 0 -64 0 -36 2 polygon
+1 1.000 0 -36 14 -30 -14 -18 14 -6 -14 6 14 18 -14 30 0 36 8 polygon
+1.000 0.000 0.000 scb
+(r1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(r0) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @length ( r_length=) @width ( r_width=) @model 
+( %pr1 %pr0 ) @index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 
+-139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {CR} @length ( L=) @width (W=) {CR} @value (R=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::EFuse {
+<</p_jst 28 /p_rot 0 /p_xps 32 /p_yps 62 /p_xps1 32 /p_yps1 36 /p_xps2 32 
+/p_yps2 18 /@index (?) /@class (X) /@blown (0) >> begingate
+1 1.000 0 64 0 24 2 polygon
+1 1.000 0 -64 0 -24 2 polygon
+0 1.000 -12 -24 -12 24 12 24 12 -24 4 polygon
+1 1.000 0 -24 0 24 2 polygon
+1.000 0.000 0.000 scb
+(r1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(r0) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @blown ( pblow=) (efuse) ( %pr1 %pr0 ) @index @class (spice:) 
+{/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark (efuse) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @blown (blown=) {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 
+label
+endgate
+} def
+
+/gf180mcu_fd_pr::MiMCap {
+<</p_jst 28 /p_rot 0 /p_xps 48 /p_yps 62 /p_xps1 48 /p_yps1 36 /p_xps2 48 
+/p_yps2 18 /@index (?) /@class (X) /@model (cap_mim_2f0fF) 
+(lindex {cap_mim_2f0fF cap_mim_1f0fF cap_mim_1f5fF cap_mim_2f0_m2m3_noshield cap_mim_2f0_m3m4_noshield cap_mim_2f0_m4m5_noshield cap_mim_2f0_m5m6_noshield cap_mim_1f0_m2m3_noshield cap_mim_1f0_m3m4_noshield cap_mim_1f0_m4m5_noshield cap_mim_1f0_m5m6_noshield cap_mim_1f5_m2m3_noshield cap_mim_1f5_m3m4_noshield cap_mim_1f5_m4m5_noshield cap_mim_1f5_m5m6_noshield} 0) 
+pop /@width (5u) /@length (5u) /@mult (1) /@value (50.0) 
+(get_gf_mim_value @length @width @model @mult) pop >> begingate
+1 1.000 0 -64 0 -6 2 polygon
+1 1.000 0 64 0 6 2 polygon
+1 1.000 -32 6 32 6 2 polygon
+1 1.000 0 -80 74 66.000 114.000 xcarc
+1.000 0.000 0.000 scb
+(c1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(c0) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( par=) @mult ( m=) @length ( c_length=) @width ( c_width=) @model 
+( %pc1 %pc0 ) @index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 
+-139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {CR} @length ( L=) @width (W=) {CR} ( fF) @value (C=) 
+{/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::MOSCap {
+<</p_jst 28 /p_rot 0 /p_xps 48 /p_yps 62 /p_xps1 48 /p_yps1 36 /p_xps2 48 
+/p_yps2 18 /@index (?) /@class (X) /@model (cap_nmos_03v3) 
+(lindex {cap_nmos_03v3 cap_nmos_03v3_b cap_pmos_03v3 cap_pmos_03v3_b cap_nmos_06v0 cap_nmos_06v0_b cap_pmos_06v0 cap_pmos_06v0_b} 0) 
+pop /@width (5u) /@length (5u) /@mult (1) >> begingate
+1 1.000 0 -64 0 -8 2 polygon
+1 1.000 0 64 0 8 2 polygon
+1 1.000 -32 8 32 8 2 polygon
+0.800 0.800 0.800 scb
+496 1.000 -32 -8 -32 -2 32 -2 32 -8 4 polygon
+sce
+0 1.000 -32 -8 -32 -2 32 -2 32 -8 4 polygon
+1.000 0.000 0.000 scb
+(c1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(c0) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @length ( c_length=) @width ( c_width=) @model ( %pc1 %pc0 ) 
+@index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 
+infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {CR} @length ( L=) @width (W=) {/Times-Roman cf} ctmk p_jst 
+p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::nDiode {
+<</p_jst 28 /p_rot 0 /p_xps 48 /p_yps 62 /p_xps1 48 /p_yps1 36 /p_xps2 48 
+/p_yps2 18 /@index (?) /@class (D) /@model (diode_nd2ps_03v3) 
+(lindex {diode_nd2ps_03v3 diode_nd2ps_06v0 diode_nd2ps_06v0_nvt diode_nw2ps_03v3 diode_nw2ps_06v0 diode_dw2ps} 0) 
+pop /@area (1p) /@perim (4u) /@mult (1) >> begingate
+497 1.000 0 -24 -32 24 32 24 0 -24 4 polygon
+1 1.000 -32 -24 32 -24 2 polygon
+1 1.000 0 24 0 64 2 polygon
+1 1.000 0 -24 0 -64 2 polygon
+1.000 0.000 0.000 scb
+(P) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(N) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @perim ( pj=) @area ( area=) @model ( %pP %pN ) @index @class 
+(spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {CR} @area (A=) {/Times-Roman cf} ctmk p_jst p_rot 0.700 
+p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::pDiode {
+<</p_jst 28 /p_rot 0 /p_xps 48 /p_yps 62 /p_xps1 48 /p_yps1 36 /p_xps2 48 
+/p_yps2 18 /@index (?) /@class (D) /@model (diode_pd2nw_03v3) 
+(lindex {diode_pd2nw_03v3 diode_pd2nw_06v0 diode_pw2dw} 0) pop /@area (1p) 
+/@perim (4u) /@mult (1) >> begingate
+497 1.000 0 -24 -32 24 32 24 0 -24 4 polygon
+1 1.000 -32 -24 32 -24 2 polygon
+1 1.000 0 24 0 64 2 polygon
+1 1.000 0 -24 0 -64 2 polygon
+1.000 0.000 0.000 scb
+(P) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(N) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @perim ( pj=) @area ( area=) @model ( %pP %pN ) @index @class 
+(spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {CR} @area (A=) {/Times-Roman cf} ctmk p_jst p_rot 0.700 
+p_xps2 p_yps2 label
+endgate
+} def
+
+/gf180mcu_fd_pr::SchottkyDiode {
+<</p_jst 28 /p_rot 0 /p_xps 48 /p_yps 62 /p_xps1 48 /p_yps1 36 /p_xps2 48 
+/p_yps2 18 /@index (?) /@class (D) /@area (1p) /@perim (4u) /@mult (1) >> 
+begingate
+497 1.000 0 -24 -32 24 32 24 0 -24 4 polygon
+1 1.000 -32 -24 32 -24 2 polygon
+1 1.000 0 24 0 64 2 polygon
+1 1.000 0 -24 0 -64 2 polygon
+1.000 0.000 0.000 scb
+(P) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(N) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @perim ( pj=) @area ( area=) (sc_diode) ( %pP %pN ) @index 
+@class (spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark (sc_diode) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {CR} @area (A=) {/Times-Roman cf} ctmk p_jst p_rot 0.700 
+p_xps2 p_yps2 label
+endgate
+} def
+
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::nMOS3term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::nMOS4term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::pMOS3term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::pMOS4term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::hvnMOS3term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::hvnMOS4term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::hvpMOS3term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::hvpMOS4term libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::nMOSasym libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::pMOSasym libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::PNPModel libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::NPNModel libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::PolyRes libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::DiffRes libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::MetalRes libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::EFuse libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::MiMCap libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::MOSCap libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::nDiode libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::pDiode libinst
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /gf180mcu_fd_pr::SchottkyDiode libinst
+
+% EndLib

@@ -1,0 +1,72 @@
+set XCOps(liboverride) 1
+global PDK_ROOT
+if {[catch {set PDK_ROOT $env(PDK_ROOT)}]} {
+    set PDK_ROOT STAGING_PATH
+}
+config search libraries .:$PDK_ROOT/TECHNAME/libs.tech/xcircuit:$XCIRCUIT_LIB_DIR
+library make generic
+library 1 load generic
+library make ngspice
+library 2 load ngspice
+library make TECHNAME_analog
+library 3 load gf180mcu_fd_pr
+library make mcu7t5v0_digital
+library 4 load gf180mcu_fd_sc_mcu7t5v0
+library make mcu9t5v0_digital
+library 5 load gf180mcu_fd_sc_mcu9t5v0
+library make mcu7t3v3_digital
+library 6 load gf180mcu_as_sc_mcu7t3v3
+#
+# Convert a length with an optional SPICE unit suffix, such as "0.28u" or
+# "2.8e-7", to microns.  Returns 0 for anything that is not a number.
+
+proc pdk_microns {value} {
+    if {[scan $value "%g%s" number suffix] < 1} {return 0}
+    if {![info exists suffix]} {set suffix ""}
+    switch -glob -- [string tolower $suffix] {
+	u* {return $number}
+	n* {return [expr {$number * 1.0E-3}]}
+	m* {return [expr {$number * 1.0E3}]}
+	default {return [expr {$number * 1.0E6}]}
+    }
+}
+
+# Format a resistance in ohms
+
+proc pdk_format_ohms {value} {
+    if {$value >= 1.0E6} {return [format "%1.3fM" [expr {$value / 1.0E6}]]}
+    if {$value >= 1.0E3} {return [format "%1.3fk" [expr {$value / 1.0E3}]]}
+    return [format "%1.3f" $value]
+}
+
+#-----------------------------------------------
+# Procedures used with gf180mcu_fd_pr library
+#-----------------------------------------------
+
+# Return the approximate value of a resistor.  The sheet resistance (ohms
+# per square) of each type is the typical value from the ngspice models.
+
+proc get_gf_res_value {l w name mult} {
+    array set rsheet {
+	ppolyf_u 350 ppolyf_s 7.3 npolyf_u 310 npolyf_s 6.8
+	ppolyf_u_1k 1000 ppolyf_u_1k_6p0 1000 ppolyf_u_2k 2000
+	ppolyf_u_2k_6p0 2000 ppolyf_u_3k 3000
+	nplus_u 60 nplus_s 6.3 pplus_u 185 pplus_s 7 nwell 1000
+	rm1 0.09 rm2 0.09 rm3 0.09 rm4 0.09 tm11k 0.04
+    }
+    if {![string is double -strict $mult]} {return "?"}
+    set w [expr {[pdk_microns $w] * $mult}]
+    if {![info exists rsheet($name)] || ($w <= 0)} {return "?"}
+    return [pdk_format_ohms [expr {$rsheet($name) * [pdk_microns $l] / $w}]]
+}
+
+# Return the approximate value of a MiM capacitor in fF.  The name has the
+# capacitance per square micron (such as "2f0").
+
+proc get_gf_mim_value {l w name mult} {
+    if {![regexp {([0-9])f([0-9])} $name -> ones tenths]} {return "?"}
+    set density "$ones.$tenths"
+    if {![string is double -strict $mult]} {return "?"}
+    set area [expr {[pdk_microns $l] * [pdk_microns $w] * $mult}]
+    return [format "%1.1f" [expr {$density * $area}]]
+}

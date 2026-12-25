@@ -10,7 +10,7 @@
 % XCircuitLib library objects
 /sky130_fd_pr::pMOS3term {
 <</@mult 1 /@model (pfet_01v8) 
-(lindex {pfet_01v8 pfet_01v8_lvt pfet_01v8_hvt} 0) pop /@subs (avdd) /p_yps2 48 /p_xps2 
+(lindex {pfet_01v8 pfet_01v8_lvt pfet_01v8_hvt pfet_01v8_mvt} 0) pop /@subs (avdd) /p_yps2 48 /p_xps2 
 16 /p_yps1 0 /p_xps1 16 /p_yps 16 /p_xps 16 /p_rot 0 /@fingers (1) /@class 
 (X) /@width (1) /@length (0.18) /@index (?) /p_jst 28 >> begingate
 1 1.000 -44 -28 -44 28 2 polygon
@@ -41,7 +41,7 @@ endgate
 /sky130_fd_pr::pMOS4term {
 <</p_jst 28 /@index (?) /@length (0.18) /@width (1) /@class (X) /@fingers (1) /p_rot 
 0 /p_xps 16 /p_yps 16 /p_xps1 16 /p_yps1 -16 /p_xps2 16 /p_yps2 48 /@model 
-(pfet_01v8) (lindex {pfet_01v8 pfet_01v8_lvt pfet_01v8_hvt} 0) pop /@mult 
+(pfet_01v8) (lindex {pfet_01v8 pfet_01v8_lvt pfet_01v8_hvt pfet_01v8_mvt} 0) pop /@mult 
 1 >> begingate
 1 1.000 -44 -28 -44 28 2 polygon
 1 1.000 -60 0 -64 0 2 polygon
@@ -72,9 +72,9 @@ endgate
 } def
 
 /sky130_fd_pr::nMOS3term {
-<</@subs (agnd) /p_yps2 -16 /p_xps2 16 /p_yps1 8 /p_xps1 16 /p_yps 40 /p_xps 16 /p_rot 
+<</@subs (agnd) /p_yps2 4 /p_xps2 16 /p_yps1 22 /p_xps1 16 /p_yps 52 /p_xps 16 /p_rot 
 0 /@fingers (1) /@class (X) /@width (1) /@length (0.18) /@mult 1 /@model 
-(nfet_01v8) (lindex {nfet_01v8 nfet_01v8_lvt nfet_01v8_hvt} 0) pop /@index (?) /p_jst 
+(nfet_01v8) (lindex {nfet_01v8 nfet_01v8_lvt} 0) pop /@index (?) /p_jst 
 28 >> begingate
 1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
 1 1.000 -44 -28 -44 28 2 polygon
@@ -84,13 +84,13 @@ endgate
 (S) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
 (D) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
 0.180 0.545 0.341 scb
-mark @mult ( mult=) @fingers ( m=) @length ( l=) @width ( w=) @model 
+mark @mult ( mult=) @mult ( m=) @fingers ( nf=) @length ( l=) @width ( w=) @model 
 ( sky130_fd_pr__) @subs ( %pD %pG %pS ) @index @class (spice:) 
 {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
 mark ( %x %y) @width ( ) @length (sim:n %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
 0.000 1.000 -244 -187 infolabel
 0.647 0.165 0.165 scb
-mark @fingers (=) {Tf} {Tf} (M) {CR} @length (=) {Tf} (L) {hS} {CR} @width (=) 
+mark @fingers (=) {Tf} (NF) {CR} @mult (=) {Tf} {Tf} (M) {CR} @length (=) {Tf} (L) {hS} {CR} @width (=) 
 {Ts} (W) {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
 0.000 0.000 1.000 scb
 mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
@@ -101,7 +101,7 @@ endgate
 
 /sky130_fd_pr::nMOS4term {
 <</p_jst 28 /@index (?) /@model (nfet_01v8) 
-(lindex {nfet_01v8 nfet_01v8_lvt nfet_01v8_hvt} 0) pop /@mult 1 /@length (0.18) /@width 
+(lindex {nfet_01v8 nfet_01v8_lvt} 0) pop /@mult 1 /@length (0.18) /@width 
 (1) /@class (X) /@fingers (1) /p_rot 0 /p_xps 16 /p_yps 40 /p_xps1 16 /p_yps1 
 24 /p_xps2 16 /p_yps2 -16 >> begingate
 1 1.000 0 -64 0 -28 -32 -28 -32 28 0 28 0 64 6 polygon
@@ -112,13 +112,13 @@ endgate
 (S) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
 (D) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
 0.180 0.545 0.341 scb
-mark @mult ( mult=) @fingers ( m=) @fingers ( nf=) @length ( l=) @width ( w=) 
+mark @mult ( mult=) @mult ( m=) @fingers ( nf=) @length ( l=) @width ( w=) 
 @model ( %pD %pG %pS %pB sky130_fd_pr__) @index @class (spice:) 
 {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
 mark ( %x %y) @width ( ) @length (sim:n %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
 0.000 1.000 -244 -187 infolabel
 0.647 0.165 0.165 scb
-mark @fingers {hS} (=) {Tf} (NF) {CR} @fingers {hS} (=) {Tf} {Tf} (M) {CR} 
+mark @fingers {hS} (=) {Tf} (NF) {CR} @mult {hS} (=) {Tf} {Tf} (M) {CR} 
 @length {hS} (=) {Tf} (L) {hS} {CR} @width {hS} (=) {Ts} {hS} (W ) 
 {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
 0.000 0.000 1.000 scb
@@ -132,9 +132,9 @@ endgate
 } def
 
 /sky130_fd_pr::hvnMOS3term {
-<</p_jst 28 /@index (?) /@mult 1 /@length (0.50) /@width (1) /@class (X) /@fingers 
-(1) /p_rot 0 /p_xps 16 /p_yps 40 /p_xps1 16 /p_yps1 8 /p_xps2 16 /p_yps2 
--16 /@subs (agnd) >> begingate
+<</p_jst 28 /@index (?) /@mult 1 /@length (0.50) /@width (1) /@class (X) /@model (nfet_g5v0d10v5) 
+(lindex {nfet_g5v0d10v5 nfet_05v0_nvt nfet_03v3_nvt nfet_g5v0d16v0 nfet_20v0 nfet_20v0_nvt nfet_20v0_zvt} 0) pop /@fingers 
+(1) /p_rot 0 /p_xps 16 /p_yps 52 /p_xps1 16 /p_yps1 22 /p_xps2 16 /p_yps2 4 /@subs (agnd) >> begingate
 0.800 0.800 0.800 scb
 496 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
 sce
@@ -145,25 +145,26 @@ sce
 (S) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
 (D) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
 0.180 0.545 0.341 scb
-mark @mult ( mult=) @fingers ( m=) @length ( l=) @width 
-( sky130_fd_pr__nfet_g5v0d10v5 w=) @subs ( %pD %pG %pS ) @index @class (spice:) 
+mark @mult ( mult=) @mult ( m=) @fingers ( nf=) @length ( l=) @width 
+( w=) @model ( sky130_fd_pr__) @subs ( %pD %pG %pS ) @index @class (spice:) 
 {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
 mark ( %x %y) @width ( ) @length (sim:n %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
 0.000 1.000 -244 -187 infolabel
 0.647 0.165 0.165 scb
-mark @fingers (=) {Tf} {Tf} (M) {CR} @length (=) {Tf} (L) {hS} {CR} @width (=) 
+mark @fingers (=) {Tf} (NF) {CR} @mult (=) {Tf} {Tf} (M) {CR} @length (=) {Tf} (L) {hS} {CR} @width (=) 
 {Ts} (W) {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
 0.000 0.000 1.000 scb
 mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
 sce
-(nfet_g5v0d10v5) {/Times-RomanISO cf} 2 20 p_rot 0.700 p_xps1 p_yps1 label
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
 0 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
 endgate
 } def
 
 /sky130_fd_pr::hvnMOS4term {
 <</p_yps2 -16 /p_xps2 16 /p_yps1 24 /p_xps1 16 /p_yps 40 /p_xps 16 /p_rot 0 /@fingers 
-(1) /@class (X) /@width (1) /@length (0.50) /@mult 1 /@index (?) /p_jst 
+(1) /@class (X) /@model (nfet_g5v0d10v5) 
+(lindex {nfet_g5v0d10v5 nfet_05v0_nvt nfet_03v3_nvt nfet_g5v0d16v0 nfet_20v0 nfet_20v0_nvt nfet_20v0_zvt} 0) pop /@width (1) /@length (0.50) /@mult 1 /@index (?) /p_jst 
 28 >> begingate
 0.800 0.800 0.800 scb
 496 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
@@ -175,13 +176,13 @@ sce
 (S) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
 (D) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
 0.180 0.545 0.341 scb
-mark @mult ( mult=) @fingers ( m=) @fingers ( nf=) @length ( l=) @width 
-( %pD %pG %pS %pB sky130_fd_pr__nfet_g5v0d10v5 w=) @index @class (spice:) 
+mark @mult ( mult=) @mult ( m=) @fingers ( nf=) @length ( l=) @width 
+( w=) @model ( %pD %pG %pS %pB sky130_fd_pr__) @index @class (spice:) 
 {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
 mark ( %x %y) @width ( ) @length (sim:n %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
 0.000 1.000 -244 -187 infolabel
 0.647 0.165 0.165 scb
-mark @fingers {hS} (=) {Tf} (NF) {CR} @fingers {hS} (=) {Tf} {Tf} (M) {CR} 
+mark @fingers {hS} (=) {Tf} (NF) {CR} @mult {hS} (=) {Tf} {Tf} (M) {CR} 
 @length {hS} (=) {Tf} (L) {hS} {CR} @width {hS} (=) {Ts} {hS} (W ) 
 {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
 0.000 0.000 1.000 scb
@@ -192,12 +193,13 @@ sce
 (B) {/Times-Roman cf} 2 4 0.000 1.000 32 0 pinlabel
 sce
 0 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
-(nfet_g5v0d10v5) {/Times-RomanISO cf} 2 20 p_rot 0.700 p_xps1 p_yps1 label
+mark @model {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
 endgate
 } def
 
 /sky130_fd_pr::hvpMOS3term {
-<</p_jst 28 /@index (?) /@length (0.50) /@width (1) /@class (X) /@fingers (1) /p_rot 
+<</p_jst 28 /@index (?) /@length (0.50) /@width (1) /@class (X) /@model (pfet_g5v0d10v5) 
+(lindex {pfet_g5v0d10v5 pfet_g5v0d16v0 pfet_20v0} 0) pop /@fingers (1) /p_rot 
 0 /p_xps 16 /p_yps 16 /p_xps1 16 /p_yps1 0 /p_xps2 16 /p_yps2 48 /@subs 
 (avdd) /@mult 1 >> begingate
 0.800 0.800 0.800 scb
@@ -212,7 +214,7 @@ sce
 (G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
 0.180 0.545 0.341 scb
 mark @mult ( mult=) @mult ( m=) @fingers ( nf=) @length ( l=) @width 
-( sky130_fd_pr__pfet_g5v0d10v5 w=) @subs ( %pD %pG %pS ) @index @class (spice:) 
+( w=) @model ( sky130_fd_pr__) @subs ( %pD %pG %pS ) @index @class (spice:) 
 {/Times-Roman cf} ctmk 4 360.000 1.000 -196 -139 infolabel
 mark ( %x %y) @width ( ) @length (sim:p %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
 0.000 1.000 -196 -187 infolabel
@@ -223,14 +225,15 @@ label
 0.000 0.000 1.000 scb
 mark @index @class {/Times-Roman cf} ctmk 16 p_rot 0.700 p_xps2 p_yps2 label
 sce
-(pfet_g5v0d10v5) {/Times-RomanISO cf} 2 16 p_rot 0.700 p_xps p_yps label
+mark @model {/Times-RomanISO cf} ctmk 16 p_rot 0.700 p_xps p_yps label
 0 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
 endgate
 } def
 
 /sky130_fd_pr::hvpMOS4term {
 <</@mult 1 /p_yps2 48 /p_xps2 16 /p_yps1 -16 /p_xps1 16 /p_yps 16 /p_xps 16 /p_rot 
-0 /@fingers (1) /@class (X) /@width (1) /@length (0.50) /@index (?) /p_jst 
+0 /@fingers (1) /@class (X) /@model (pfet_g5v0d10v5) 
+(lindex {pfet_g5v0d10v5 pfet_g5v0d16v0 pfet_20v0} 0) pop /@width (1) /@length (0.50) /@index (?) /p_jst 
 28 >> begingate
 0.800 0.800 0.800 scb
 496 1.000 -44 -28 -44 28 -38 28 -38 -28 4 polygon
@@ -244,7 +247,7 @@ sce
 (G) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
 0.180 0.545 0.341 scb
 mark @mult ( mult=) @mult ( m=) @fingers ( nf=) @length ( l=) @width 
-( %pD %pG %pS %pB sky130_fd_pr__pfet_g5v0d10v5 w=) @index @class (spice:) 
+( w=) @model ( %pD %pG %pS %pB sky130_fd_pr__) @index @class (spice:) 
 {/Times-Roman cf} ctmk 4 360.000 1.000 -196 -139 infolabel
 mark ( %x %y) @width ( ) @length (sim:p %pG %pD %pS ) {/Times-Roman cf} ctmk 4 
 0.000 1.000 -196 -187 infolabel
@@ -255,7 +258,7 @@ p_jst p_rot 0.700 p_xps1 p_yps1 label
 0.000 0.000 1.000 scb
 mark @index @class {/Times-Roman cf} ctmk 16 p_rot 0.700 p_xps2 p_yps2 label
 sce
-(pfet_g5v0d10v5) {/Times-RomanISO cf} 2 16 p_rot 0.700 p_xps p_yps label
+mark @model {/Times-RomanISO cf} ctmk 16 p_rot 0.700 p_xps p_yps label
 1 1.000 -32 0 32 0 2 polygon
 1.000 0.000 0.000 scb
 (B) {/Times-Roman cf} 2 4 0.000 1.000 32 0 pinlabel
@@ -278,8 +281,8 @@ endgate
 
 /sky130_fd_pr::NPNModel {
 <</@mult 1 /@subs (agnd) /p_yps2 56 /p_xps2 16 /p_yps1 0 /p_xps1 16 /p_yps 24 /p_xps 
-16 /p_rot 0 /@model (rf_npn_05v5_W1p00L1p00) 
-(lindex {rf_npn_05v5_W1p00L1p00 rf_npn_05v5_W1p00L2p00 rf_npn_11v0_W1p00L1p00} 0) pop /@index 
+16 /p_rot 0 /@model (npn_05v5_W1p00L1p00) 
+(lindex {npn_05v5_W1p00L1p00 npn_05v5_W1p00L2p00 npn_11v0_W1p00L1p00} 0) pop /@index 
 (?) /@class (X) >> begingate
 1 1.000 -48 0 -64 0 2 polygon
 1 1.000 -48 48 -48 -48 2 polygon
@@ -307,9 +310,9 @@ endgate
 } def
 
 /sky130_fd_pr::PNPModel {
-<</@mult 1 /@class (X) /@index (?) /@model (rf_pnp_05v5_W0p68L0p68) 
-(lindex {rf_pnp_05v5_W0p68L0p68 rf_pnp_05v5_W3p40L3p40} 0) pop /p_rot 0 /p_xps 
-16 /p_yps 24 /p_xps1 16 /p_yps1 0 /p_xps2 16 /p_yps2 56 /@subs (agnd) >> begingate
+<</@mult 1 /@class (X) /@index (?) /@model (pnp_05v5_W0p68L0p68) 
+(lindex {pnp_05v5_W0p68L0p68 pnp_05v5_W3p40L3p40} 0) pop /p_rot 0 /p_xps 
+16 /p_yps 24 /p_xps1 16 /p_yps1 0 /p_xps2 16 /p_yps2 56  >> begingate
 1 1.000 -48 0 -64 0 2 polygon
 1 1.000 -48 48 -48 -48 2 polygon
 1 1.000 0 48 -48 22 2 polygon
@@ -322,7 +325,7 @@ endgate
 (B) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
 (E) {/Times-Roman cf} 2 1 0.000 1.000 0 64 pinlabel
 0.180 0.545 0.341 scb
-mark @mult ( mult=) @mult ( m=) @model ( sky130_fd_pr__) @subs ( %pC %pB %pE ) 
+mark @mult ( mult=) @mult ( m=) @model ( %pC %pB %pE sky130_fd_pr__) 
 @index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
 (sim:b %pB %pE %pC) {/Times-Roman cf} 2 4 0.000 1.000 -244 -187 infolabel
 0.000 0.000 1.000 scb
@@ -337,9 +340,10 @@ endgate
 
 /sky130_fd_pr::HighResModel {
 <</@subs (avdd) /@length (1) /p_yps2 16 /p_xps2 32 /@model (res_high_po_0p35) 
-(lindex {res_high_po_0p35 res_high_po_0p69 res_high_po_1p41 res_high_po_2p85 res_high_po_5p73} 0) pop /p_yps1 
--32 /p_xps1 32 /p_yps 48 /p_xps 32 /p_rot 0 /@class (X) /@value (5.714) 
-(get_xres_value @length @model) pop /@index (?) /p_jst 20 >> begingate
+(lindex {res_high_po_0p35 res_high_po_0p69 res_high_po_1p41 res_high_po_2p85 res_high_po_5p73 
+res_xhigh_po_0p35 res_xhigh_po_0p69 res_xhigh_po_1p41 res_xhigh_po_2p85 res_xhigh_po_5p73} 0) pop /p_yps1 
+-32 /p_xps1 32 /p_yps 48 /p_xps 32 /p_rot 0 /@class (X) /@value (1.834) 
+(get_xres_value @length @model @mult) pop /@mult 1 /@index (?) /p_jst 20 >> begingate
 1 1.000 0 64 0 36 2 polygon
 1 1.000 0 -64 0 -36 2 polygon
 1 1.000 0 -36 14 -30 -14 -18 14 -6 -14 6 14 18 -14 30 0 36 8 polygon
@@ -347,11 +351,12 @@ endgate
 (r1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
 (r0) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
 0.180 0.545 0.341 scb
-mark @length (k l=) @value ( r=) @model ( sky130_fd_pr__) @subs ( %pr0 %pr1 ) 
+mark @mult ( mult=) @mult ( m=) @length (k l=) @value ( r=) @model ( sky130_fd_pr__) @subs ( %pr0 %pr1 ) 
 @index @class (spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -208 -160 infolabel
 (sim:r %pr0 %pr1) {/Times-Roman cf} 2 4 0.000 1.000 -208 -208 infolabel
 0.647 0.165 0.165 scb
-mark (\265m) {/Times-RomanISO cf} @length (= ) {Tf} (L) {CR} {/Times-Roman cf} 
+mark @mult (= ) {Tf} (M) {CR} (\265m) {/Times-RomanISO cf} @length (= ) 
+{Tf} (L) {CR} {/Times-Roman cf} 
 (W) {/Symbol cf} (k) {hS} @value {hS} (=) {Ts} (R ) {/Times-Roman cf} ctmk 
 p_jst p_rot 0.700 p_xps1 p_yps1 label
 0.000 0.000 1.000 scb
@@ -394,7 +399,7 @@ endgate
 
 /sky130_fd_pr::VPPCap2term {
 <</@sub (gnd) /p_jst 20 /@index (?) /@value (4.627) 
-(get_vpp_noshield_val @model @mult) pop /@class (X) /p_rot 0 /p_xps 48 /p_yps 
+(get_vpp_noshield_value @model @mult) pop /@class (X) /p_rot 0 /p_xps 48 /p_yps 
 48 /p_xps1 48 /p_yps1 -16 /p_xps2 48 /p_yps2 -40 /@model 
 (02p4x04p6_m1m2_noshield) 
 (lindex { 02p4x04p6_m1m2_noshield  02p7x06p1_m1m2m3m4_shieldl1_fingercap 02p7x11p1_m1m2m3m4_shieldl1_fingercap  02p7x21p1_m1m2m3m4_shieldl1_fingercap 02p7x41p1_m1m2m3m4_shieldl1_fingercap  02p9x06p1_m1m2m3m4_shieldl1_fingercap2 04p4x04p6_l1m1m2_noshield  04p4x04p6_m1m2_noshield 04p4x04p6_m1m2_noshield_o2  04p4x04p6_m1m2_shieldl1 04p4x04p6_m1m2m3_shieldl1  08p6x07p8_l1m1m2_noshield 08p6x07p8_m1m2_noshield  08p6x07p8_m1m2_shieldl1 08p6x07p8_m1m2m3_shieldl1  11p3x11p3_m1m2m3m4_shieldl1_wafflecap 11p5x11p7_l1m1m2_noshield  11p5x11p7_m1m2_noshield 11p5x11p7_m1m2_shieldl1  11p5x11p7_m1m2m3_shieldl1 11p5x11p7_m1m4_noshield  44p7x23p1_pol1m1m2m3m4m5_noshield} 0) pop /@mult 
@@ -510,7 +515,7 @@ mark @mult ( mult=) @mult ( m=) @model ( %pP %pN sky130_fd_pr__diode_) @index
 @class (spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
 (sim:d %pP %pN %x %y) {/Times-Roman cf} 2 4 0.000 1.000 -244 -187 infolabel
 0.647 0.165 0.165 scb
-(=1) {Tf} {Tf} (M) {/Times-Roman cf} 5 p_jst p_rot 0.700 p_xps2 p_yps2 label
+mark @mult (=) {Tf} {Tf} (M) {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
 0.000 0.000 1.000 scb
 mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
 sce
@@ -535,7 +540,7 @@ mark @mult ( mult=) @mult ( m=) @model ( %pP %pN sky130_fd_pr__diode_) @index
 @class (spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
 (sim:d %pP %pN %x %y) {/Times-Roman cf} 2 4 0.000 1.000 -244 -187 infolabel
 0.647 0.165 0.165 scb
-(=1) {Tf} {Tf} (M) {/Times-Roman cf} 5 p_jst p_rot 0.700 p_xps2 p_yps2 label
+mark @mult (=) {Tf} {Tf} (M) {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
 0.000 0.000 1.000 scb
 mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
 sce
@@ -569,7 +574,7 @@ mark @mult ( mult=) @mult ( m=) @model ( %pP %pN sky130_fd_pr__diode_) @index
 @class (spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
 (sim:d %pP %pN %x %y) {/Times-Roman cf} 2 4 0.000 1.000 -244 -187 infolabel
 0.647 0.165 0.165 scb
-(=1) {Tf} {Tf} (M) {/Times-Roman cf} 5 p_jst p_rot 0.700 p_xps2 p_yps2 label
+mark @mult (=) {Tf} {Tf} (M) {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
 0.000 0.000 1.000 scb
 mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
 sce
@@ -598,7 +603,7 @@ mark @mult ( mult=) @mult ( m=) @model ( %pP %pN sky130_fd_pr__diode_) @index
 @class (spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
 (sim:d %pP %pN %x %y) {/Times-Roman cf} 2 4 0.000 1.000 -244 -187 infolabel
 0.647 0.165 0.165 scb
-(=1) {Tf} {Tf} (M) {/Times-Roman cf} 5 p_jst p_rot 0.700 p_xps2 p_yps2 label
+mark @mult (=) {Tf} {Tf} (M) {/Times-Roman cf} ctmk p_jst p_rot 0.700 p_xps2 p_yps2 label
 0.000 0.000 1.000 scb
 mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
 sce
@@ -626,8 +631,32 @@ endgate
 /p_xps2 -32 >> /sky130_fd_pr::pMOS3term libinst
 1.000 90.000 <</@model (pfet_01v8) /p_xps 32 /p_yps -32 /p_xps1 48 /p_yps1 -40 /p_rot 270 
 /p_xps2 -32 /@length (0.50) /@subs (dvdd3) >> /sky130_fd_pr::pMOS3term libinst
-1.000 90.000 <</@model (rf_npn_05v5_W1p00L1p00) /p_yps -40 /p_xps2 -32 /p_xps 32 /p_xps1 48 
+1.000 90.000 <</@model (npn_05v5_W1p00L1p00) /p_yps -40 /p_xps2 -32 /p_xps 32 /p_xps1 48 
 /p_yps1 -32 /p_rot 270 >> /sky130_fd_pr::NPNModel libinst
+
+/sky130_fd_pr::GenericRes {
+<</p_jst 28 /p_rot 0 /p_xps 32 /p_yps 62 /p_xps1 32 /p_yps1 36 /p_xps2 32 
+/p_yps2 18 /@index (?) /@class (R) /@model (m1) 
+(lindex {m1 m2 m3 m4 m5 l1 po} 0) pop /@width (1) /@length (1) /@mult (1) >> 
+begingate
+1 1.000 0 64 0 36 2 polygon
+1 1.000 0 -64 0 -36 2 polygon
+1 1.000 0 -36 14 -30 -14 -18 14 -6 -14 6 14 18 -14 30 0 36 8 polygon
+1.000 0.000 0.000 scb
+(r1) {/Times-Roman cf} 2 9 0.000 1.000 0 64 pinlabel
+(r0) {/Times-Roman cf} 2 13 0.000 1.000 0 -64 pinlabel
+0.180 0.545 0.341 scb
+mark @mult ( m=) @length ( l=) @width ( w=) @model ( %pr1 %pr0 sky130_fd_pr__res_generic_) @index @class 
+(spice:) {/Times-Roman cf} ctmk 4 0.000 1.000 -244 -139 infolabel
+0.000 0.000 1.000 scb
+mark @index @class {/Times-Roman cf} ctmk 20 p_rot 0.700 p_xps p_yps label
+sce
+mark @model (res_generic_) {/Times-RomanISO cf} ctmk 20 p_rot 0.700 p_xps1 p_yps1 label
+0.647 0.165 0.165 scb
+mark @mult (M=) {CR} @length ( L=) @width (W=) {/Times-Roman cf} ctmk p_jst 
+p_rot 0.700 p_xps2 p_yps2 label
+endgate
+} def
 
 /sky130_fd_pr::IndModel {
 <</@size (175) /@width (2.5) /@sep (2.5) /@turns (6.5) /@substype (sub) 
@@ -663,5 +692,12 @@ endgate
 
 1.000 90.000 <</@substype (sub) /p_rot 270 /p_yps1 -48 /p_xps1 48 /p_yps -16 /p_xps -48 
 /p_xps2 80 >> /sky130_fd_pr::IndModel libinst
+
+1.000 90.000 <</p_rot 270 /p_xps 44 /p_yps -48 /p_xps1 70 /p_yps1 -48 /p_xps2 
+88 /p_yps2 -48 >> /sky130_fd_pr::GenericRes libinst
+
+1.000 90.000 <</p_rot 270 /p_jst 28 /p_xps 40 /p_yps -48 /p_xps2 74 /p_yps2 -48 /p_xps1 84 
+/p_yps1 -48
+>> /sky130_fd_pr::HighResModel libinst
 
 % EndLib

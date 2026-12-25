@@ -52,16 +52,22 @@ proc get_mim_value {l w mult} {
     return [* $l $w $mult]
 }
 
-# Return high-res poly resistor value in kOhms
-proc get_xres_value {l name} {
-    case $name in \
-    res_high_po_0p35 {set rval [* 2.0 [/ $l 0.35]]} \
-    res_high_po_0p69 {set rval [* 2.0 [/ $l 0.69]]} \
-    res_high_po_1p41 {set rval [* 2.0 [/ $l 1.41]]} \
-    res_high_po_2p85 {set rval [* 2.0 [/ $l 2.85]]} \
-    res_high_po_5p73 {set rval [* 2.0 [/ $l 5.73]]} \
-    default {set rval 0}
-    return [format "%1.3f" $rval]
+# Return high-res poly resistor value in kOhms.  The two numbers for each
+# type are the resistance per micron of length and the end resistance, in
+# ohms, found by simulating lengths of 10 and 50 microns with ngspice (tt).
+proc get_xres_value {l name {mult 1}} {
+    array set rdata {
+	res_high_po_0p35 {1109.9 724} res_high_po_0p69 {491.0 415}
+	res_high_po_1p41 {229.8 269} res_high_po_2p85 {113.4 141}
+	res_high_po_5p73 {56.5 68}
+	res_xhigh_po_0p35 {5713.7 588} res_xhigh_po_0p69 {2898.3 403}
+	res_xhigh_po_1p41 {1418.3 232} res_xhigh_po_2p85 {701.7 131}
+	res_xhigh_po_5p73 {349.0 77}
+    }
+    if {![info exists rdata($name)] || ![string is double -strict $l]
+		|| ![string is double -strict $mult]} {return 0}
+    lassign $rdata($name) slope end
+    return [format "%1.3f" [expr {($slope * $l + $end) / $mult / 1000.0}]]
 }
 
 # Get VPP cap values according to model (values in fF)
@@ -103,7 +109,7 @@ proc get_vpp_shield_value {name mult} {
     06p8x06p1_m1m2m3_shieldl1m4 {set cval 28.220} \
     06p8x06p1_m1m2m3_shieldl1m4_top {set cval 27.723} \
     08p6x07p8_m1m2m3_shieldl1m5_floatm4 {set cval 43.643} \
-    08p6x07p8_m1m2m3_shieldl1m5_floatm4_top {set 6.363} \
+    08p6x07p8_m1m2m3_shieldl1m5_floatm4_top {set cval 6.363} \
     11p3x11p8_l1m1m2m3m4_shieldm5_nhvtop {set cval 183.472} \
     11p5x11p7_l1m1m2m3_shieldm4 {set cval 123.258} \
     11p5x11p7_l1m1m2m3_shieldm4_top {set cval 493.018} \
