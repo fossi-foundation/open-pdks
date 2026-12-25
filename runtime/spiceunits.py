@@ -103,8 +103,8 @@ def spice_unit_convert(valuet, restrict=[]):
 
     if '\u00b2' in valuet[0]:	# squared
         part = valuet[0].split('\u00b2')[0]
-        result = numeric(spice_unit_unconvert([part, valuet[1]], restrict))
-        result *= numeric(spice_unit_unconvert([part, "1.0"], restrict))
+        result = numeric(spice_unit_convert([part, valuet[1]], restrict))
+        result *= numeric(spice_unit_convert([part, "1.0"], restrict))
         return str(result)
 
     if valuet[0] == "":		# null case, no units
