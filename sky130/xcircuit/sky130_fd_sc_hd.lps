@@ -389,7 +389,7 @@ endgate
 (A) {/Times-Roman cf} 2 7 0.000 1.000 -64 32 pinlabel
 (B) {/Times-Roman cf} 2 7 0.000 1.000 -64 -32 pinlabel
 0.180 0.545 0.341 scb
-mark @strength ( %pX skty130_fd_sc_hd__or2_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
+mark @strength ( %pX sky130_fd_sc_hd__or2_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
 ( %pA %pB ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 
 infolabel
 
@@ -420,7 +420,7 @@ endgate
 (A) {/Times-Roman cf} 2 7 0.000 1.000 -64 32 pinlabel
 (B) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
 0.180 0.545 0.341 scb
-mark @strength ( %pX skty130_fd_sc_hd__or3_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
+mark @strength ( %pX sky130_fd_sc_hd__or3_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
 ( %pA %pB %pC ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 
 -128 infolabel
 
@@ -589,11 +589,11 @@ endgate
 <</@VNB (gnd) /@VPB (vdd1v8) /@index (?) /@VPWR (vdd1v8) /@VGND (gnd) /@strength 
 (1) (lindex {1 2 4} 0) pop >> begingate
 1.000 0.000 0.000 scb
-(Y) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
+(X) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
 (A) {/Times-Roman cf} 2 7 0.000 1.000 -64 32 pinlabel
 (B) {/Times-Roman cf} 2 7 0.000 1.000 -64 0 pinlabel
 0.180 0.545 0.341 scb
-mark @strength ( %pY sky130_fd_sc_hd__xnor3_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
+mark @strength ( %pX sky130_fd_sc_hd__xnor3_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
 ( %pA %pB %pC ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 
 -128 infolabel
 
@@ -1294,9 +1294,9 @@ endgate
 1.000 0.000 0.000 scb
 (X) {/Times-Roman cf} 2 4 0.000 1.000 64 0 pinlabel
 (A) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
-(B) {/Times-Roman cf} 2 7 0.000 1.000 -96 -32 pinlabel
+(B_N) {/Times-Roman cf} 2 7 0.000 1.000 -96 -32 pinlabel
 0.180 0.545 0.341 scb
-mark @strength ( %pX skty130_fd_sc_hd__or2b_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
+mark @strength ( %pX sky130_fd_sc_hd__or2b_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
 ( %pA %pB_N ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 -128 
 infolabel
 
@@ -1328,7 +1328,7 @@ endgate
 (A) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
 (B) {/Times-Roman cf} 2 7 0.000 1.000 -96 0 pinlabel
 0.180 0.545 0.341 scb
-mark @strength ( %pX skty130_fd_sc_hd__or3b_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
+mark @strength ( %pX sky130_fd_sc_hd__or3b_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
 ( %pA %pB %pC_N ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -64 
 -128 infolabel
 
@@ -1364,7 +1364,7 @@ endgate
 (A) {/Times-Roman cf} 2 7 0.000 1.000 -96 48 pinlabel
 (B) {/Times-Roman cf} 2 7 0.000 1.000 -96 16 pinlabel
 0.180 0.545 0.341 scb
-mark @strength ( %pY sky130_fd_sc_hd__or4b_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
+mark @strength ( %pX sky130_fd_sc_hd__or4b_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
 ( %pA %pB %pC %pD_N ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 
 -64 -128 infolabel
 
@@ -1405,7 +1405,7 @@ endgate
 (A) {/Times-Roman cf} 2 7 0.000 1.000 -96 48 pinlabel
 (B) {/Times-Roman cf} 2 7 0.000 1.000 -96 16 pinlabel
 0.180 0.545 0.341 scb
-mark @strength ( %pY sky130_fd_sc_hd__or4bb_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
+mark @strength ( %pX sky130_fd_sc_hd__or4bb_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
 ( %pA %pB %pC_N %pD_N ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 
 0.700 -64 -128 infolabel
 
@@ -1635,7 +1635,7 @@ endgate
 (CLK_N) {/Times-Roman cf} 2 13 0.000 1.000 -16 -96 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pQ %pQ_N sky130_fd_sc_hd__dfbbn_) @VPWR ( ) @VPB ( ) @VNB ( ) 
-@VGND ( %pCLK_N %pD %pSET_B ) @index (spice:X) {/Times-Roman cf} ctmk 16 
+@VGND ( %pCLK_N %pD %pRESET_B %pSET_B ) @index (spice:X) {/Times-Roman cf} ctmk 16 
 360.000 0.700 -192 -224 infolabel
 
 (spice@1:%F$PDK_ROOT/TECHNAME/libs.ref/HD_SPICE/sky130_fd_sc_hd.SPIEXT) 
@@ -1765,7 +1765,7 @@ endgate
 (CLK) {/Times-Roman cf} 2 13 0.000 1.000 -16 -64 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pQ %pQ_N sky130_fd_sc_hd__dfbbp_) @VPWR ( ) @VPB ( ) @VNB ( ) 
-@VGND ( %pCLK %pD %pSET_B ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 
+@VGND ( %pCLK %pD %pRESET_B %pSET_B ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 
 0.700 -192 -224 infolabel
 
 (spice@1:%F$PDK_ROOT/TECHNAME/libs.ref/HD_SPICE/sky130_fd_sc_hd.SPIEXT) 
@@ -1812,7 +1812,7 @@ endgate
 (GATE) {/Times-Roman cf} 2 13 0.000 1.000 -16 -64 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pQ sky130_fd_sc_hd__dlrtp_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
-( %pD %GATE %pRESET_B ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 
+( %pD %pGATE %pRESET_B ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 
 0.700 -192 -224 infolabel
 
 (spice@1:%F$PDK_ROOT/TECHNAME/libs.ref/HD_SPICE/sky130_fd_sc_hd.SPIEXT) 
@@ -1850,7 +1850,7 @@ endgate
 (GATE_N) {/Times-Roman cf} 2 13 0.000 1.000 -16 -64 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pQ sky130_fd_sc_hd__dlxtn_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
-( %pD %GATE_N ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -192 
+( %pD %pGATE_N ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -192 
 -224 infolabel
 
 (spice@1:%F$PDK_ROOT/TECHNAME/libs.ref/HD_SPICE/sky130_fd_sc_hd.SPIEXT) 
@@ -1883,7 +1883,7 @@ endgate
 (GATE) {/Times-Roman cf} 2 13 360.000 1.000 -16 -64 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pQ sky130_fd_sc_hd__dlxtp_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
-( %pD %GATE ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -192 
+( %pD %pGATE ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -192 
 -224 infolabel
 
 (spice@1:%F$PDK_ROOT/TECHNAME/libs.ref/HD_SPICE/sky130_fd_sc_hd.SPIEXT) 
@@ -1916,7 +1916,7 @@ endgate
 (GATE) {/Times-Roman cf} 2 13 0.000 1.000 -16 -64 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pQ %pQ_N sky130_fd_sc_hd__dlrbp_) @VPWR ( ) @VPB ( ) @VNB ( ) 
-@VGND ( %pD %GATE %pRESET_B ) @index (spice:X) {/Times-Roman cf} ctmk 16 
+@VGND ( %pD %pGATE %pRESET_B ) @index (spice:X) {/Times-Roman cf} ctmk 16 
 360.000 0.700 -192 -224 infolabel
 
 (spice@1:%F$PDK_ROOT/TECHNAME/libs.ref/HD_SPICE/sky130_fd_sc_hd.SPIEXT) 
@@ -1959,7 +1959,7 @@ endgate
 (GATE_N) {/Times-Roman cf} 2 13 0.000 1.000 -16 -64 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pQ %pQ_N sky130_fd_sc_hd__dlxbn_) @VPWR ( ) @VPB ( ) @VNB ( ) 
-@VGND ( %pD %GATE_N ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 
+@VGND ( %pD %pGATE_N ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 
 -192 -224 infolabel
 
 (spice@1:%F$PDK_ROOT/TECHNAME/libs.ref/HD_SPICE/sky130_fd_sc_hd.SPIEXT) 
@@ -1997,7 +1997,7 @@ endgate
 (GATE) {/Times-Roman cf} 2 13 0.000 1.000 -16 -64 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pQ %pQ_N sky130_fd_sc_hd__dlxbp_) @VPWR ( ) @VPB ( ) @VNB ( ) 
-@VGND ( %pD %GATE ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 
+@VGND ( %pD %pGATE ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 
 -192 -224 infolabel
 
 (spice@1:%F$PDK_ROOT/TECHNAME/libs.ref/HD_SPICE/sky130_fd_sc_hd.SPIEXT) 
@@ -2035,7 +2035,7 @@ endgate
 (GATE_N) {/Times-Roman cf} 2 13 0.000 1.000 -16 -64 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pQ %pQ_N sky130_fd_sc_hd__dlrbn_) @VPWR ( ) @VPB ( ) @VNB ( ) 
-@VGND ( %pD %GATE_N %pRESET_B ) @index (spice:X) {/Times-Roman cf} ctmk 16 
+@VGND ( %pD %pGATE_N %pRESET_B ) @index (spice:X) {/Times-Roman cf} ctmk 16 
 360.000 0.700 -192 -224 infolabel
 
 (spice@1:%F$PDK_ROOT/TECHNAME/libs.ref/HD_SPICE/sky130_fd_sc_hd.SPIEXT) 
@@ -2078,7 +2078,7 @@ endgate
 (CLK) {/Times-Roman cf} 2 7 0.000 1.000 -96 64 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pGCLK sky130_fd_sc_hd__dlclkp_) @VPWR ( ) @VPB ( ) @VNB ( ) 
-@VGND ( %pCLK %GATE ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 
+@VGND ( %pCLK %pGATE ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 
 -192 -224 infolabel
 
 (spice@1:%F$PDK_ROOT/TECHNAME/libs.ref/HD_SPICE/sky130_fd_sc_hd.SPIEXT) 
@@ -2374,7 +2374,7 @@ endgate
 (B1) {/Times-Roman cf} 2 7 0.000 1.000 -192 0 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pY sky130_fd_sc_hd__a211oi_) @VPWR ( ) @VPB ( ) @VNB ( ) 
-@VGND ( %pA1 %pA2 %pB1 %C1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 
+@VGND ( %pA1 %pA2 %pB1 %pC1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 
 0.700 -256 -160 infolabel
 0.647 0.165 0.165 scb
 mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -32 -32 
@@ -2417,7 +2417,7 @@ endgate
 (B1) {/Times-Roman cf} 2 7 0.000 1.000 -192 0 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pY sky130_fd_sc_hd__a221oi_) @VPWR ( ) @VPB ( ) @VNB ( ) 
-@VGND ( %pA1 %pA2 %pB1 %B2 %C1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 
+@VGND ( %pA1 %pA2 %pB1 %pB2 %pC1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 
 360.000 0.700 -256 -192 infolabel
 0.647 0.165 0.165 scb
 mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -16 -64 
@@ -2719,7 +2719,7 @@ endgate
 (B1) {/Times-Roman cf} 2 7 0.000 1.000 -192 0 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pY sky130_fd_sc_hd__a311oi_) @VPWR ( ) @VPB ( ) @VNB ( ) 
-@VGND ( %pA1 %pA2 %A3 %pB1 %C1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 
+@VGND ( %pA1 %pA2 %pA3 %pB1 %pC1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 
 360.000 0.700 -256 -160 infolabel
 0.647 0.165 0.165 scb
 mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -32 -32 
@@ -2765,7 +2765,7 @@ endgate
 (B1) {/Times-Roman cf} 2 7 0.000 1.000 -192 0 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pY sky130_fd_sc_hd__a222oi_) @VPWR ( ) @VPB ( ) @VNB ( ) 
-@VGND ( %pA1 %pA2 %pB1 %B2 %C1 %C2 ) @index (spice:X) {/Times-Roman cf} ctmk 16 
+@VGND ( %pA1 %pA2 %pB1 %pB2 %pC1 %pC2 ) @index (spice:X) {/Times-Roman cf} ctmk 16 
 360.000 0.700 -256 -256 infolabel
 0.647 0.165 0.165 scb
 mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -16 -64 
@@ -2820,7 +2820,7 @@ endgate
 (B1) {/Times-Roman cf} 2 7 0.000 1.000 -192 0 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pY sky130_fd_sc_hd__a2111oi_) @VPWR ( ) @VPB ( ) @VNB ( ) 
-@VGND ( %pA1 %pA2 %pB1 %C1 %D1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 
+@VGND ( %pA1 %pA2 %pB1 %pC1 %pD1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 
 360.000 0.700 -256 -160 infolabel
 0.647 0.165 0.165 scb
 mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -16 -48 
@@ -2962,7 +2962,7 @@ endgate
 (B1) {/Times-Roman cf} 2 7 0.000 1.000 -192 0 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pX sky130_fd_sc_hd__a2111o_) @VPWR ( ) @VPB ( ) @VNB ( ) 
-@VGND ( %pA1 %pA2 %pB1 %C1 %D1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 
+@VGND ( %pA1 %pA2 %pB1 %pC1 %pD1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 
 360.000 0.700 -256 -160 infolabel
 0.647 0.165 0.165 scb
 mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -16 -48 
@@ -3092,7 +3092,7 @@ endgate
 (A1) {/Times-Roman cf} 2 7 0.000 1.000 -192 48 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pY sky130_fd_sc_hd__o31ai_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
-( %pA1 %pA2 %A3 %pB1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 
+( %pA1 %pA2 %pA3 %pB1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 
 -256 -192 infolabel
 0.647 0.165 0.165 scb
 mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -64 
@@ -3135,7 +3135,7 @@ endgate
 (A1) {/Times-Roman cf} 2 7 0.000 1.000 -192 64 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pY sky130_fd_sc_hd__o41ai_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
-( %pA1 %pA2 %A3 %A4 %pB1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 
+( %pA1 %pA2 %pA3 %pA4 %pB1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 
 0.700 -256 -192 infolabel
 0.647 0.165 0.165 scb
 mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -64 
@@ -3225,7 +3225,7 @@ endgate
 (B1) {/Times-Roman cf} 2 7 0.000 1.000 -192 0 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pX sky130_fd_sc_hd__a211o_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
-( %pA1 %pA2 %pB1 %C1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 
+( %pA1 %pA2 %pB1 %pC1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 
 -256 -160 infolabel
 0.647 0.165 0.165 scb
 mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -32 -32 
@@ -3267,7 +3267,7 @@ endgate
 (B1) {/Times-Roman cf} 2 7 0.000 1.000 -192 0 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pX sky130_fd_sc_hd__a221o_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
-( %pA1 %pA2 %pB1 %B2 %C1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 
+( %pA1 %pA2 %pB1 %pB2 %pC1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 
 0.700 -256 -192 infolabel
 0.647 0.165 0.165 scb
 mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -16 -64 
@@ -3395,12 +3395,12 @@ endgate
 <</@VNB (gnd) /@VPB (vdd1v8) /@VGND (gnd) /@VPWR (vdd1v8) /@index (?) /@strength 
 (1) (lindex {1 2 4} 0) pop >> begingate
 1.000 0.000 0.000 scb
-(Y) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
+(X) {/Times-Roman cf} 2 4 0.000 1.000 96 0 pinlabel
 (A1) {/Times-Roman cf} 2 7 0.000 1.000 -192 96 pinlabel
 (B1) {/Times-Roman cf} 2 7 0.000 1.000 -192 0 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pX sky130_fd_sc_hd__a311o_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
-( %pA1 %pA2 %A3 %pB1 %C1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 
+( %pA1 %pA2 %pA3 %pB1 %pC1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 
 0.700 -256 -160 infolabel
 0.647 0.165 0.165 scb
 mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -32 -32 
@@ -3873,7 +3873,7 @@ endgate
 (A1) {/Times-Roman cf} 2 7 0.000 1.000 -192 48 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pX sky130_fd_sc_hd__o31a_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
-( %pA1 %pA2 %A3 %pB1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 
+( %pA1 %pA2 %pA3 %pB1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 
 -256 -192 infolabel
 0.647 0.165 0.165 scb
 mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -64 
@@ -3955,7 +3955,7 @@ endgate
 (A1) {/Times-Roman cf} 2 7 0.000 1.000 -192 64 pinlabel
 0.180 0.545 0.341 scb
 mark @strength ( %pX sky130_fd_sc_hd__o41a_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
-( %pA1 %pA2 %A3 %A4 %pB1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 
+( %pA1 %pA2 %pA3 %pA4 %pB1 ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 
 0.700 -256 -192 infolabel
 0.647 0.165 0.165 scb
 mark @strength {qS} (\327) {/Times-RomanISO cf} ctmk 16 0.000 0.600 -40 -64 
@@ -4305,7 +4305,7 @@ endgate
 1.000 0.000 0.000 scb
 (DIODE) {/Times-Roman cf} 2 7 0.000 1.000 -96 32 pinlabel
 0.180 0.545 0.341 scb
-mark @strength ( %pQ sky130_fd_sc_hd__diode_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
+mark @strength ( sky130_fd_sc_hd__diode_) @VPWR ( ) @VPB ( ) @VNB ( ) @VGND 
 ( %pDIODE ) @index (spice:X) {/Times-Roman cf} ctmk 16 360.000 0.700 -192 -192 
 infolabel
 
