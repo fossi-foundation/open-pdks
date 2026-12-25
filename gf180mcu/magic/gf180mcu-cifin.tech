@@ -46,8 +46,26 @@ style  import
  templayer xnwelcheck nwelcheck
  copyup nwelcheck
 
+ # Put the implicit NPN collector on the well plane next to pbase.
+ # Use the same DNWELL inset as nwelldef below.  Restrict it to the
+ # NPN marker so a PNP base retains its normal NWELL interpretation.
+ templayer npncoll DNWELL
+ shrink 500
+ and BJTDRC
+ and-not PWELL
+
+ # The emitter marker is 3.4um inside DNWELL on the square cells.
+ templayer npnid PWELL
+ and BJTDEF
+ and DNWELL
+ grow 2900
+ and npncoll
+
+ layer nwell npnid
+
  layer nbase NWELL,NWELLTXT
  and BJTDEF,BJTDRC
+ and-not npnid
 
  layer dnwell DNWELL
  labels DNWELL
