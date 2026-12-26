@@ -2,7 +2,7 @@
 ###	Source file sky130.magicrc
 ###	Process this file with the m4 processor
 ###
-puts stdout "Sourcing design .magicrc for technology TECHNAME ..."
+puts stdout "Sourcing design [info script] for technology TECHNAME ..."
 
 # Put grid on 0.005 pitch.  This is important, as some commands don't
 # rescale the grid automatically (such as lef read?).

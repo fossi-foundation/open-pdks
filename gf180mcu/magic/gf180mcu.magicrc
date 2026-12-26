@@ -2,7 +2,7 @@
 ###	Source file TECHNAME.magicrc
 ###	Process this file with the m4 processor
 ###
-puts stdout "Sourcing design .magicrc for technology TECHNAME ..."
+puts stdout "Sourcing design [info script] for technology TECHNAME ..."
 
 # Put internal grid on 0.005 pitch.  This is important to match vendor file
 # input (as opposed to SCMOS-style layout.  The default lambda grid is 0.05um).
