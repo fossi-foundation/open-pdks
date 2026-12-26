@@ -563,7 +563,9 @@ TOOLS =
 # KLAYOUT_DISABLED = 0 | 1
 KLAYOUT_DISABLED = @KLAYOUT_DISABLED@
 ifneq (${KLAYOUT_DISABLED}, 1)
+    ifneq (${KLAYOUT_PATH},)
         TOOLS += klayout
+    endif
 endif
 
 # LIBRELANE_DISABLED = 0 | 1
