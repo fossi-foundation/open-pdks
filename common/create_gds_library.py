@@ -110,7 +110,7 @@ def create_gds_library(destlibdir, destlib, startup_script, do_compile_only=Fals
                 print('gds read ' + gdsfile, file=ofile)
 
             # Remove any cell named "(UNNAMED)"
-            print('cellname delete \(UNNAMED\)', file=ofile)
+            print(r'cellname delete \(UNNAMED\)', file=ofile)
 
             # Get list of cell names, which may be different than the
             # file names.
