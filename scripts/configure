@@ -615,6 +615,7 @@ OPENPDKS_TOP
 ENABLED_TECHS
 EF_STYLE
 USE_REFERENCE
+ICSPROUT55_PDK_PATH
 GF180MCU_OCD_IP_SRAM_PATH
 GF180MCU_OCD_IO_PATH
 GF180MCU_RE_EFUSE_PATH
@@ -661,6 +662,9 @@ ALL_TECHS
 SKY130_SOURCE_PATH
 SKY130_ENABLED_VARIANTS
 SKY130_LINK_TARGETS
+ICS55_SOURCE_PATH
+ICS55_ENABLED_VARIANTS
+ICS55_LINK_TARGETS
 GF180MCU_SOURCE_PATH
 GF180MCU_ENABLED_VARIANTS
 GF180MCU_LINK_TARGETS
@@ -722,6 +726,9 @@ with_python_exec_prefix
 enable_gf180mcu_pdk
 with_gf180mcu_link_targets
 with_gf180mcu_variants
+enable_ics55_pdk
+with_ics55_link_targets
+with_ics55_variants
 enable_sky130_pdk
 with_sky130_link_targets
 with_sky130_variants
@@ -765,6 +772,7 @@ enable_avalon_sc_gf180mcu
 enable_re_efuse_gf180mcu
 enable_ocd_io_gf180mcu
 enable_ocd_sram_gf180mcu
+enable_sources_ics55
 with_reference
 with_ef_style
 '
@@ -1521,6 +1529,9 @@ Optional Features:
                           will be downloaded. [default=enabled]
   --enable-ocd-sram-gf180mcu[=path]
                           Install gf180mcu_ocd_ip_sram. If path is omitted, the repository
+                          will be downloaded. [default=enabled]
+  --enable-sources-ics55[=path]
+                          Install icsprout55_pdk. If path is omitted, the repository
                           will be downloaded. [default=enabled]
 
 Optional Packages:
@@ -2539,8 +2550,8 @@ OPENPDKS_TOP=`cd .. && pwd`
 # check for the source and install paths for each PDK.
 
 
-{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: Found technology directories: gf180mcu sky130" >&5
-printf "%s\n" "$as_me: Found technology directories: gf180mcu sky130" >&6;}
+{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: Found technology directories: gf180mcu ics55 sky130" >&5
+printf "%s\n" "$as_me: Found technology directories: gf180mcu ics55 sky130" >&6;}
 
 
 
@@ -2645,6 +2656,111 @@ fi
 
             { printf "%s\n" "$as_me:${as_lineno-$LINENO}: Enabled variants set to $GF180MCU_ENABLED_VARIANTS" >&5
 printf "%s\n" "$as_me: Enabled variants set to $GF180MCU_ENABLED_VARIANTS" >&6;}
+        fi
+
+
+
+
+
+        echo "Checking technology ics55..."
+
+
+        ICS55_ENABLED_VARIANTS="all"
+        ICS55_SOURCE_PATH=""
+        ICS55_LINK_TARGETS="none"
+        ICS55_AUTO="0"
+
+        # Check whether --enable-ics55-ics55 was given.
+if test ${enable_ics55_pdk+y}
+then :
+  enableval=$enable_ics55_pdk;
+                if test "$enableval" == "yes" -o "$enableval" == "YES"; then
+                    export ICS55_SOURCE_PATH=../sources/ics55-pdk
+            	    ICS55_AUTO="1"
+		    ENABLED_TECHS="$ENABLED_TECHS ics55"
+                elif test "$enableval" == "no" -o "$enableval" == "NO"; then
+                    echo "Disabling ics55..."
+                else
+                    ICS55_SOURCE_PATH=$enableval
+		    ENABLED_TECHS="$ENABLED_TECHS ics55"
+                fi
+
+fi
+
+
+        if [ "$ICS55_SOURCE_PATH" != "" ]; then
+            ICS55_SOURCE_PATH=`realpath $ICS55_SOURCE_PATH`
+            ICS55_BASENAME=`basename $ICS55_SOURCE_PATH`
+	    if [ "$ICS55_BASENAME" = "libraries" ]; then
+		ICS55_SOURCE_PATH=`dirname $ICS55_SOURCE_PATH`
+	    fi
+            # Basic check that the PDK path exists, unless depending on Makefile
+	    # to download it automatically.
+            if [ "$ICS55_AUTO" = "0" ]; then
+                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: Checking specified path for 'ics55' at $ICS55_SOURCE_PATH" >&5
+printf "%s\n" "$as_me: Checking specified path for 'ics55' at $ICS55_SOURCE_PATH" >&6;}
+                as_ac_File=`printf "%s\n" "ac_cv_file_$ICS55_SOURCE_PATH" | sed "$as_sed_sh"`
+{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for $ICS55_SOURCE_PATH" >&5
+printf %s "checking for $ICS55_SOURCE_PATH... " >&6; }
+if eval test \${$as_ac_File+y}
+then :
+  printf %s "(cached) " >&6
+else case e in #(
+  e) test "$cross_compiling" = yes &&
+  as_fn_error $? "cannot check for file existence when cross compiling" "$LINENO" 5
+if test -r "$ICS55_SOURCE_PATH"; then
+  eval "$as_ac_File=yes"
+else
+  eval "$as_ac_File=no"
+fi ;;
+esac
+fi
+eval ac_res=\$$as_ac_File
+	       { printf "%s\n" "$as_me:${as_lineno-$LINENO}: result: $ac_res" >&5
+printf "%s\n" "$ac_res" >&6; }
+if eval test \"x\$"$as_ac_File"\" = x"yes"
+then :
+
+                    { printf "%s\n" "$as_me:${as_lineno-$LINENO}: 'ics55' source path found at $ICS55_SOURCE_PATH" >&5
+printf "%s\n" "$as_me: 'ics55' source path found at $ICS55_SOURCE_PATH" >&6;}
+
+else case e in #(
+  e)
+                    as_fn_error $? "Specified path for 'ics55' at $ICS55_SOURCE_PATH not found" "$LINENO" 5
+                 ;;
+esac
+fi
+
+	    else
+		{ printf "%s\n" "$as_me:${as_lineno-$LINENO}: PDK 'ics55' will be downloaded automatically during make." >&5
+printf "%s\n" "$as_me: PDK 'ics55' will be downloaded automatically during make." >&6;}
+	    fi
+
+            # --with-pdk-link-targets=PDK_LINK_TARGETS
+
+# Check whether --with-ics55-link-targets was given.
+if test ${with_ics55_link_targets+y}
+then :
+  withval=$with_ics55_link_targets; ICS55_LINK_TARGETS=$with_ics55_link_targets
+
+fi
+
+
+            { printf "%s\n" "$as_me:${as_lineno-$LINENO}: Link targets set to $ICS55_LINK_TARGETS" >&5
+printf "%s\n" "$as_me: Link targets set to $ICS55_LINK_TARGETS" >&6;}
+
+            # --with-pdk-variants=PDK_ENABLED_VARIANTS
+
+# Check whether --with-ics55-variants was given.
+if test ${with_ics55_variants+y}
+then :
+  withval=$with_ics55_variants; ICS55_ENABLED_VARIANTS=$with_ics55_variants
+
+fi
+
+
+            { printf "%s\n" "$as_me:${as_lineno-$LINENO}: Enabled variants set to $ICS55_ENABLED_VARIANTS" >&5
+printf "%s\n" "$as_me: Enabled variants set to $ICS55_ENABLED_VARIANTS" >&6;}
         fi
 
 
@@ -2759,7 +2875,7 @@ printf "%s\n" "$as_me: Enabled variants set to $SKY130_ENABLED_VARIANTS" >&6;}
 
 
 # Export the list of known technologies to the Makefile
-ALL_TECHS="gf180mcu sky130"
+ALL_TECHS="gf180mcu ics55 sky130"
 
 
 # Set variables for tool setups
@@ -4409,6 +4525,52 @@ else case e in #(
             { printf "%s\n" "$as_me:${as_lineno-$LINENO}: Package 'gf180mcu_ocd_ip_sram' will be installed automatically during make." >&5
 printf "%s\n" "$as_me: Package 'gf180mcu_ocd_ip_sram' will be installed automatically during make." >&6;}
 	    GF180MCU_OCD_IP_SRAM_PATH=../sources/gf180mcu_ocd_ip_sram
+
+     ;;
+esac
+fi
+
+
+
+
+
+
+
+# ICsprout55 (ics55): one repository with the tool views and all libraries
+
+
+
+
+
+
+    # echo target targetvar flag location
+
+    ICSPROUT55_PDK_PATH=""
+
+    # Check whether --enable-sources-ics55 was given.
+if test ${enable_sources_ics55+y}
+then :
+  enableval=$enable_sources_ics55;
+            if test "$enableval" == "yes" -o "$enableval" == "YES"; then
+                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: Package 'icsprout55_pdk' will be installed automatically during make." >&5
+printf "%s\n" "$as_me: Package 'icsprout55_pdk' will be installed automatically during make." >&6;}
+        	export ICSPROUT55_PDK_PATH=../sources/icsprout55_pdk
+            elif test "$enableval" == "no" -o "$enableval" == "NO"; then
+                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: Disabling package 'icsprout55_pdk'" >&5
+printf "%s\n" "$as_me: Disabling package 'icsprout55_pdk'" >&6;}
+    		export ICSPROUT55_PDK_PATH=""
+            else
+                ICSPROUT55_PDK_PATH=$enableval
+                { printf "%s\n" "$as_me:${as_lineno-$LINENO}: Enabling package 'icsprout55_pdk' at $ICSPROUT55_PDK_PATH" >&5
+printf "%s\n" "$as_me: Enabling package 'icsprout55_pdk' at $ICSPROUT55_PDK_PATH" >&6;}
+            fi
+            ICSPROUT55_PDK_PATH=`realpath $ICSPROUT55_PDK_PATH`
+
+else case e in #(
+  e)
+            { printf "%s\n" "$as_me:${as_lineno-$LINENO}: Package 'icsprout55_pdk' will be installed automatically during make." >&5
+printf "%s\n" "$as_me: Package 'icsprout55_pdk' will be installed automatically during make." >&6;}
+	    ICSPROUT55_PDK_PATH=../sources/icsprout55_pdk
 
      ;;
 esac

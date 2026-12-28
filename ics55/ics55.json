@@ -1,0 +1,38 @@
+{
+    "foundry": "IC",
+    "foundry-name": "ICsprout",
+    "node": "TECHNAME",
+    "feature-size": "55nm",
+    "status": "active",
+    "description": "ICsprout 55nm CMOS (55LLULP), 1P6M with 1 top metal and RDL, 1.2 V core, 2.5 V / 3.3 V I/O",
+    "options": [
+        "METAL6"
+    ],
+    "stdcells": {
+        "ICsprout55_9TSVT_basic": "ICS55_PDK_COMMIT",
+        "ICsprout55_9THVT_basic": "ICS55_PDK_COMMIT",
+        "ICsprout55_9TLVT_basic": "ICS55_PDK_COMMIT",
+        "ics55t9": "ICS55_PDK_COMMIT",
+        "ics55t7": "ICS55_PDK_COMMIT"
+    },
+    "iocells": {
+        "ics55io": "ICS55_PDK_COMMIT",
+        "IC055L_GPIO3P3V_CDG": "ICS55_PDK_COMMIT"
+    },
+    "other": {
+        "icsprout55_pdk": "ICS55_PDK_COMMIT"
+    },
+    "build": {
+        "open_pdks": "OPEN_PDKS_VERSION",
+        "magic": "MAGIC_VERSION"
+    },
+    "commit": {
+        "open_pdks": "OPEN_PDKS_COMMIT",
+        "magic": "MAGIC_COMMIT"
+    },
+    "reference": {
+        "open_pdks": "unknown",
+        "magic": "unknown",
+        "icsprout55_pdk": "6f205702067a333dbfbd39e6298fcb2427fd907c"
+    }
+}
