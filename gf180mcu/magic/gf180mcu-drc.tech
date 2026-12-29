@@ -253,7 +253,7 @@ drc
 	"N-Diffusion overlap of contact < %d (CO.4)"
  surround pdic/a *pdiode 65 absence_illegal \
 	"P-Diffusion overlap of contact < %d (CO.4)"
- surround pc/a *poly 65 absence_illegal "Poly overlap of contact < %d (CO.3)"
+ surround pc/a *poly,rnps,rpps 65 absence_illegal "Poly overlap of contact < %d (CO.3)"
 
  width (mvndc,mvnsc,mvpdc,mvpsc,mvndic,mvnndic,mvpdic)/m1 230 \
 	"MV Diffusion contact width < %d (CO.1 + 2 * CO.6)"
