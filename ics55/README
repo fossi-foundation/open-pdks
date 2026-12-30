@@ -1,0 +1,144 @@
+ICsprout55 (ics55) for open_pdks
+================================
+
+PDK:      ICsprout 55nm CMOS (55LLULP 1P6M: 6 metals, 1 top metal, RDL)
+Variant:  one, installed as "ics55" (the name the LibreLane, KLayout and Magic
+          setups use; there is no letter suffix since there are no variants)
+
+The sources are the foundry repository
+https://github.com/openecos-projects/icsprout55-pdk (ICS55 v2), branch
+community/unify-layout (the foundry's draft pull request #66;  once it is
+merged, the branch to use is "main":  give PDK_BRANCH_ICS55=main, see below).
+Its root holds the vendor data and a Makefile whose "unzip" target fetches,
+checks and unpacks the vendor release archives;  its community/ directory
+holds the community contributed open tool views, the generated libraries,
+the scripts that prepare the vendor views for the open tools and a Makefile
+whose "openpdk" target builds the complete PDK tree from the vendor views in
+../IP and ../prtech.  The sources are not changed:  the build unpacks the
+release archives with the root Makefile in ics55_vendor, copies the sources
+to ics55_sources (linked to the unpacked vendor views) and runs "make -C
+community openpdk" there.  This directory only contains the glue:
+Makefile.in (staging, install) and ics55.json, the node information with the
+reference commit of the sources.
+
+Quick start
+-----------
+
+    ./configure --enable-ics55-pdk --prefix=/usr/local
+    make
+    make install            (installs into <prefix>/share/pdk/ics55)
+
+With the sources already on disk (otherwise they are cloned to ../sources
+during make:  the head of community/unify-layout, or with --with-reference
+the commit recorded in ics55.json):
+
+    ./configure --enable-ics55-pdk \
+        --enable-sources-ics55=/path/to/icsprout55-pdk
+
+The build fetches the vendor release archives once (with "make unzip" of the
+sources, checked against their checksums; this includes the analog design
+archives of the release, about 190 MB, which the open PDK does not use) and
+keeps them unpacked in ics55_vendor (about 5.6 GB; "make veryclean" removes
+it; it is unpacked again when the checksum lists of the sources change).
+Needed:  python 3, curl, bzip2, sha256sum and other GNU coreutils, magic
+(for its version in nodeinfo.json), and a network connection unless
+ics55_vendor is present.  Options for "make unzip" / "make openpdk" of the
+sources can be given with ICS55_OPENPDK_OPTS, e.g.
+"make ICS55_OPENPDK_OPTS=STD_LIBERTY=all" (every NLDM corner of the 9-track
+libraries instead of the five STA corners) or "ICS55_OPENPDK_OPTS=TOOL=wget".
+
+Where the sources come from (make variables, give them to "make"):
+
+    PDK_LIB_ICS55               https://github.com/openecos-projects/icsprout55-pdk
+    PDK_BRANCH_ICS55            community/unify-layout
+    PDK_LIB_ICS55_FALLBACK      https://github.com/ckdur/icsprout55-pdk
+    PDK_BRANCH_ICS55_FALLBACK   upstream/community/unify-layout
+    COMMUNITY_DIR               community
+    ICS55_RELEASE_BASE_URL      (empty: the release of the foundry repository
+                                that the sources name)
+
+If cloning PDK_LIB_ICS55 fails (branch or repository gone), the fallback
+repository is cloned instead:  a mirror of the foundry repository with its
+branches under upstream/ (same commits, so --with-reference gets the same
+commit from either).  The mirror has the git history only, not the release
+archives:  if they move, set ICS55_RELEASE_BASE_URL to the new location
+(they are still checked against the checksums of the sources).
+
+The foundry marks community/ as community contributions whose correctness is
+not guaranteed:  the KLayout checks are for design review, not a replacement
+for signoff.
+
+What is installed (libs.ref)
+----------------------------
+
+    ICsprout55_9TSVT_basic   vendor 9-track standard cells, standard Vt (default)
+    ICsprout55_9THVT_basic   same, high Vt
+    ICsprout55_9TLVT_basic   same, low Vt
+    ics55t9                  generated 9-track standard cells (SVT)
+    ics55t7                  generated 7-track standard cells (SVT)
+    ics55io                  generated 3.3 V / 1.2 V I/O cells and bond pads
+                             (the default I/O library)
+    IC055L_GPIO3P3V_CDG      vendor I/O cells and bond pads, black-box
+                             signoff only (see below)
+    prtech                   technology LEF
+
+A design uses one standard cell library (LibreLane: --scl <name>), never two,
+and one I/O library (--pad ics55io | IC055L_GPIO3P3V_CDG).  Views per library:
+gds, lef, cdl, spice (also <lib>_lvs.spice, the netgen reference netlist),
+verilog, lib (liberty; called "liberty" in the sources, renamed here to the
+open_pdks name, and LibreLane's config.tcl is changed to match).  The 9-track
+libraries have the five NLDM corners the LibreLane flow uses as STA corners
+(the vendor release has 16 per library).  Each standard cell library also has
+the density filler cells FILLDENS* (<lib>_filldens.*).
+
+The vendor I/O library IC055L_GPIO3P3V_CDG is for place and route only:  its
+GDS has neither active nor gate poly layers, so the I/O transistors cannot be
+extracted and the front-end DRC rules fire on it.  With it, the LibreLane
+configuration makes the I/O cells black boxes in the KLayout DRC, density,
+antenna and LVS decks:  LVS compares the instances, pins and connections of
+the I/O cells, not their devices.  The I/O cell internals and the I/O / chip
+interface are not verified.  ics55io is generated and experimental (not
+silicon proven, not ESD / latch-up qualified).
+
+Tools (libs.tech)
+-----------------
+
+    klayout    DRC (ics55.drc), antenna (ics55_antenna.drc), LVS (ics55.lvs)
+               decks, generated from the vendor Calibre runsets; layer
+               properties, filler and seal ring scripts; PCell library
+    magic      technology, device generators, DRC waivers
+    netgen     setup
+    librelane  PDK and per-library configuration, plugin with the extra steps
+               (ICS55.*), OpenRCX rules, per corner technology LEFs
+    kpex       KLayout-PEX technology
+    xschem     symbols and test benches
+    ngspice    device models (adapted from the vendor HSPICE models, which are
+               not installed)
+    vacask     device models for VACASK, generated from the ngspice models
+
+The VACASK MOS models load osdi/bsim4v5.va, a Verilog-A conversion of
+ngspice's BSIM4.5 model.  That file is licensed AGPL-3.0-or-later (the
+licence text is installed next to it), unlike the rest of the PDK.
+
+The configure switches --disable-klayout (also removes kpex), --disable-magic,
+--disable-netgen, --disable-librelane and --disable-xschem leave the setup of
+that tool out.  The device models are always installed.
+
+Using the PDK
+-------------
+
+    export PDK_ROOT=<prefix>/share/pdk
+    export PDK=ics55
+    export PYTHONPATH=$PDK_ROOT/$PDK/libs.tech/librelane
+    librelane --pdk ics55 --manual-pdk config.json
+    librelane --pdk ics55 --scl ics55t9 --manual-pdk config.json
+
+The designs in community/demo of the sources run against this installation
+as well.
+
+Not done in this build
+----------------------
+
+Magic cell views (mag, maglef) are not generated (the open flow uses LEF and
+GDS).  The vendor documentation, the CCS liberty files and the vendor HSPICE /
+Spectre models are not installed.

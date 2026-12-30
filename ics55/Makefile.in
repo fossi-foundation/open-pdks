@@ -1,0 +1,371 @@
+# Makefile for the ICsprout55 (ICS55) 55nm open PDK:
+#
+# Process:   ICsprout55 55LLULP 1P6M (6 metals, 1 top metal, RDL), 1.2 V core.
+# Variant:   a single PDK variant, "ics55" (the name the sources, the
+#            LibreLane configuration and the KLayout / Magic setups use).
+#
+# Sources:  the foundry repository openecos-projects/icsprout55-pdk.  Its root
+# holds the vendor data (std. cell and I/O views, technology LEF, Calibre
+# runsets, models) and a Makefile whose "unzip" target fetches, checks and
+# unpacks the vendor release archives (liberty, GDS);  its community/
+# directory holds the open tool views (KLayout DRC / LVS / antenna decks and
+# PCells, Magic technology, netgen setup, LibreLane configuration and plugin,
+# OpenRCX rules, KPEX, xschem, ngspice and VACASK models), the generated
+# standard cell and I/O libraries, the scripts that prepare the vendor views
+# for the open tools, and a Makefile whose "openpdk" target builds the PDK
+# tree (libs.tech, libs.ref) from ../IP and ../prtech.  The sources are not
+# changed:  the release archives are unpacked once by the root Makefile in a
+# directory of their own (ics55_vendor, kept), and "make openpdk" runs in a
+# copy of the sources (ics55_sources, removed after the build) that links to
+# the unpacked vendor views.  This Makefile adds the open_pdks parts:
+# .config/nodeinfo.json, the "lib" name of the liberty directories, the tool
+# selection of configure and the install / uninstall / clean targets.
+#
+# Libraries installed (libs.ref):
+#   ICsprout55_9TSVT_basic, ICsprout55_9THVT_basic, ICsprout55_9TLVT_basic
+#       vendor 9-track standard cells (std. / high / low Vt)
+#   ics55t9, ics55t7     generated standard cells (SVT)
+#   ics55io              generated 3.3 V / 1.2 V I/O cells (default I/O)
+#   IC055L_GPIO3P3V_CDG  vendor I/O cells and bond pads (black-box signoff)
+#   prtech               technology LEF
+#--------------------------------------------------------------------
+# This Makefile contains bash-isms
+SHELL := /bin/bash
+export SHELL
+# We use pipes to save output to files, without pipefail they will always be
+# seen by make as having succeeded.
+SHELLOPTS := pipefail
+export SHELLOPTS
+SED = @SED@
+
+prefix = @prefix@
+datarootdir = @datarootdir@
+datadir = @datadir@
+
+# Path to open_pdks root directory (may need changing if it is a symbolic link)
+SCRIPTSDIR ?= ..
+
+# Use git revision if this is a cloned repo;  otherwise get the revision
+# from the VERSION file in the directory above.
+GITREV = $(shell git describe --long)
+ifeq (${GITREV},)
+    REVISION = $(shell cat ${SCRIPTSDIR}/VERSION)
+else
+    REVISION = ${GITREV}
+endif
+TECH = ics55
+
+# The run-time environment uses PDKPATH to override the PDK location,
+# so prevent that from happening during PDK install.  This will also
+# happen with PDK_ROOT (and PDK, read by the LibreLane configuration),
+# so avoid those as well.
+unexport PDKPATH
+unexport PDK_ROOT
+unexport PDK
+
+STAGING_PATH = $(shell pwd)
+
+SHARED_PDKS_PATH ?= $(datadir)/pdk
+
+# If LINK_TARGETS is set to "none", then files are copied from the staging
+# area to the target.
+LINK_TARGETS = @ICS55_LINK_TARGETS@
+
+# There is only one variant.
+ICS55 = ics55
+VARIANTS = ${ICS55}
+
+# Path to the icsprout55-pdk sources
+ICS55_PDK_PATH = @ICSPROUT55_PDK_PATH@
+
+USE_REFERENCE = @USE_REFERENCE@
+
+ifeq (${USE_REFERENCE}, 1)
+    REFERENCE_JSON = ${TECH}.json
+else ifeq (${USE_REFERENCE}, 0)
+    REFERENCE_JSON =
+else
+    REFERENCE_JSON = ${USE_REFERENCE}
+endif
+
+# Repository with the sources and its branch with the community/ layout
+# (cloned when the reference commit of ${TECH}.json is not used, see configure
+# --with-reference).  community/unify-layout is the branch of the foundry's
+# draft pull request #66;  once that is merged, the branch is "main".  If
+# cloning it fails, the fallback repository is cloned instead:  a mirror of
+# the foundry repository with its branches under upstream/ (same commits, so
+# the reference commit is the same).  All of these can be set on the make
+# command line, e.g.
+#   make PDK_LIB_ICS55=https://github.com/ckdur/icsprout55-pdk \
+#        PDK_BRANCH_ICS55=upstream/community/unify-layout
+PDK_LIB_ICS55 ?= https://github.com/openecos-projects/icsprout55-pdk
+PDK_BRANCH_ICS55 ?= community/unify-layout
+PDK_LIB_ICS55_FALLBACK ?= https://github.com/ckdur/icsprout55-pdk
+PDK_BRANCH_ICS55_FALLBACK ?= upstream/community/unify-layout
+# Directory of the open PDK files (and their Makefile) in the sources
+COMMUNITY_DIR ?= community
+
+# Base URL of the vendor release archives (liberty, GDS).  Empty:  the
+# default of the sources (the release of the foundry repository given by
+# RELEASE_TAG there).  The archives are checked against the checksums of the
+# sources wherever they come from.
+ICS55_RELEASE_BASE_URL ?=
+ifneq (${ICS55_RELEASE_BASE_URL},)
+    RELEASE_OPT = RELEASE_BASE_URL=${ICS55_RELEASE_BASE_URL}
+else
+    RELEASE_OPT =
+endif
+
+# Staging copies:  the build tree, a copy of the sources (made for every
+# build and removed after it), and the unpacked vendor release archives (kept)
+BUILD_PATH = ${STAGING_PATH}/ics55_sources
+VENDOR_PATH = ${STAGING_PATH}/ics55_vendor
+
+# The views of the vendor release archives (not in git) that "make openpdk"
+# reads:  unpacked into VENDOR_PATH, linked into BUILD_PATH
+VENDOR_DIRS = $(foreach vt,SVT HVT LVT,IP/STD_cell/ICsprout55_SC9T_BASIC_${vt}/gds \
+	IP/STD_cell/ICsprout55_SC9T_BASIC_${vt}/liberty) IP/IO/gds
+
+# The checksum lists of the release in the sources:  VENDOR_PATH is unpacked
+# again when they change (a new release)
+VENDOR_SUMS = sha256/release-assets.sha256 sha256/release-files.sha256
+
+CONFIG_DIR = .config
+
+# Basic definitions for the process node
+ICS55_DEFS = -DTECHNAME=${ICS55} -DREVISION=${REVISION}
+ICS55_DEFS += -DSTAGING_PATH=${STAGING_PATH}
+
+# Record commit numbers for the nodeinfo.json file
+OPEN_PDKS_COMMIT = $(shell git rev-parse HEAD)
+ifeq (${OPEN_PDKS_COMMIT},)
+    COMMIT_DEFS = -DOPEN_PDKS_COMMIT=${REVISION}
+else
+    COMMIT_DEFS = -DOPEN_PDKS_COMMIT=${OPEN_PDKS_COMMIT}
+endif
+
+ifeq (${ICS55_PDK_PATH},)
+    COMMIT_DEFS += -DICS55_PDK_COMMIT="unknown"
+else
+    COMMIT_DEFS += -DICS55_PDK_COMMIT=$(shell cd ${ICS55_PDK_PATH} 2>/dev/null && git rev-parse HEAD)
+endif
+
+COMMIT_DEFS += -DMAGIC_COMMIT=$(shell magic -dnull -noconsole --commit)
+COMMIT_DEFS += -DMAGIC_VERSION=$(shell magic -dnull -noconsole --version)
+COMMIT_DEFS += -DOPEN_PDKS_VERSION=$(shell cat ${SCRIPTSDIR}/VERSION)
+
+# Where cpp syntax is followed, this is equivalent to cpp, but it does not
+# mangle non-C source files under the belief that they are actually C code.
+CPP   = ${SCRIPTSDIR}/common/preproc.py
+
+ifneq ($(DESTDIR), )
+INSTALL = ${SCRIPTSDIR}/common/staging_install.py -writeto $(DESTDIR) -std_format
+else
+INSTALL = ${SCRIPTSDIR}/common/staging_install.py -std_format
+endif
+
+# The tool setups (libs.tech/<dir>) that "make openpdk" installs, and the
+# configure switch each belongs to.  The device models (ngspice, vacask) are
+# always installed.  A disabled tool is removed from the staging area.
+TOOLS_DISABLED =
+
+# KLAYOUT_DISABLED = 0 | 1  (KPEX is a KLayout tool)
+KLAYOUT_DISABLED = @KLAYOUT_DISABLED@
+ifeq (${KLAYOUT_DISABLED}, 1)
+        TOOLS_DISABLED += klayout kpex
+endif
+
+# LIBRELANE_DISABLED = 0 | 1
+LIBRELANE_DISABLED = @LIBRELANE_DISABLED@
+ifeq (${LIBRELANE_DISABLED}, 1)
+        TOOLS_DISABLED += librelane
+endif
+
+# MAGIC_DISABLED = 0 | 1
+MAGIC_DISABLED = @MAGIC_DISABLED@
+ifeq (${MAGIC_DISABLED}, 1)
+        TOOLS_DISABLED += magic
+endif
+
+# NETGEN_DISABLED = 0 | 1
+NETGEN_DISABLED = @NETGEN_DISABLED@
+ifeq (${NETGEN_DISABLED}, 1)
+        TOOLS_DISABLED += netgen
+endif
+
+# XSCHEM_DISABLED = 0 | 1
+XSCHEM_DISABLED = @XSCHEM_DISABLED@
+ifeq (${XSCHEM_DISABLED}, 1)
+        TOOLS_DISABLED += xschem
+endif
+
+# Options passed to "make unzip" (root of the sources) and "make openpdk"
+# (community directory), e.g. "make ICS55_OPENPDK_OPTS=STD_LIBERTY=all"
+# (every 9-track liberty corner instead of the five the LibreLane
+# configuration uses as STA corners), or TOOL=wget / PROXY_USE=true /
+# BZIP2_TOOL=<program> for the release archives.
+ICS55_OPENPDK_OPTS ?=
+
+all: all-${ICS55}
+
+reference: ${TECH}.json
+	# Rewrite the ${TECH}.json file to change the commit values in
+	# "reference" to reflect the state of the system when "make
+	# reference" was run.  This is then committed to the open_pdks
+	# repository to create a known reference configuration of all
+	# tools.
+	../common/save_commit_refs.py ${COMMIT_DEFS} ${TECH}.json
+
+# Handle prerequisites
+prerequisites: pdk-repo
+
+# Clone the sources if they are not there, from the fallback repository if
+# the clone from PDK_LIB_ICS55 fails (download.sh does not always report a
+# failed clone, so the result is checked:  the commit or branch and the
+# community directory must be there).
+pdk-repo:
+	if test "x${ICS55_PDK_PATH}" = "x" ; then \
+		echo "*** ics55: the sources are disabled (--disable-sources-ics55);  nothing to build" ; \
+		exit 1 ; \
+	fi
+	ICS55_PDK_COMMIT=${PDK_BRANCH_ICS55} ; \
+	ICS55_PDK_COMMIT_FALLBACK=${PDK_BRANCH_ICS55_FALLBACK} ; \
+	if test "x${REFERENCE_JSON}" != "x"; then \
+		ICS55_PDK_COMMIT=`cat ${REFERENCE_JSON} | grep icsprout55_pdk | grep -v COMMIT | cut -d'"' -f4` ; \
+		ICS55_PDK_COMMIT_FALLBACK=$${ICS55_PDK_COMMIT} ; \
+	fi ; \
+	if test -d "${ICS55_PDK_PATH}" ; then \
+		echo "Using existing installation of icsprout55-pdk from ${ICS55_PDK_PATH}" ; \
+	else \
+		echo "Downloading icsprout55-pdk from ${PDK_LIB_ICS55}" ; \
+		../scripts/download.sh ${PDK_LIB_ICS55} ${ICS55_PDK_PATH} $${ICS55_PDK_COMMIT} ; \
+		if ! git -C ${ICS55_PDK_PATH} rev-parse -q --verify "$${ICS55_PDK_COMMIT}^{commit}" > /dev/null 2>&1 || \
+				test ! -f ${ICS55_PDK_PATH}/${COMMUNITY_DIR}/Makefile ; then \
+			echo "*** ics55: cloning ${PDK_LIB_ICS55} ($${ICS55_PDK_COMMIT}) failed;" \
+				"trying ${PDK_LIB_ICS55_FALLBACK} ($${ICS55_PDK_COMMIT_FALLBACK})" ; \
+			rm -rf ${ICS55_PDK_PATH} ; \
+			../scripts/download.sh ${PDK_LIB_ICS55_FALLBACK} ${ICS55_PDK_PATH} $${ICS55_PDK_COMMIT_FALLBACK} ; \
+		fi ; \
+	fi
+	if test ! -f "${ICS55_PDK_PATH}/${COMMUNITY_DIR}/Makefile" ; then \
+		echo "*** ics55: ${ICS55_PDK_PATH} has no ${COMMUNITY_DIR} (branch ${PDK_BRANCH_ICS55} of ${PDK_LIB_ICS55})" ; \
+		exit 1 ; \
+	fi
+
+update: update-pdk-repo
+
+update-pdk-repo:
+	if test "x${ICS55_PDK_PATH}" != "x" ; then \
+		echo "Updating icsprout55-pdk from ${PDK_LIB_ICS55}" ; \
+		../scripts/update.sh ${ICS55_PDK_PATH} ; \
+	fi
+
+all-%: prerequisites
+	echo "Starting ics55 PDK staging on "`date` > ${ICS55}_make.log
+	# The build tree is made, the vendor archives are unpacked (once), the
+	# sources build the whole PDK tree (it replaces the staging directory),
+	# then the open_pdks parts are added.
+	for stage in tree vendor openpdk general ; do \
+		${MAKE} $${stage}-$* 2> >(tee -a ${ICS55}_make.log >&2) || { \
+			echo "*** ERROR: 'make $${stage}-$*' failed; ics55 PDK staging aborted on "`date` | \
+				tee -a ${ICS55}_make.log >&2 ; \
+			exit 1 ; \
+		} ; \
+	done
+	echo "Ended ics55 PDK staging on "`date` >> ${ICS55}_make.log
+
+# The build tree:  a copy of the sources (without .git, any unpacked vendor
+# views and any PDK tree built in the sources) with links to the unpacked
+# vendor views.
+tree-%:
+	rm -rf ${BUILD_PATH}
+	mkdir -p ${BUILD_PATH}
+	tar -C ${ICS55_PDK_PATH} --exclude=./.git --exclude=./${COMMUNITY_DIR}/${ICS55} \
+		$(foreach d,${VENDOR_DIRS},--exclude=./${d}) -cf - . | \
+		tar -C ${BUILD_PATH} -xf -
+	for d in ${VENDOR_DIRS} ; do \
+		mkdir -p ${BUILD_PATH}/$$(dirname $${d}) ; \
+		ln -s ${VENDOR_PATH}/$${d} ${BUILD_PATH}/$${d} ; \
+	done
+
+# The vendor release archives:  fetched, checked and unpacked by "make unzip"
+# of the root Makefile of the sources (with its scripts and checksum lists),
+# in a directory of their own so that this is done only once.  The stamp
+# holds the checksum of the release checksum lists of the sources:  when they
+# change (another release), the directory is made again.  "make unzip"
+# removes the archives after unpacking;  it also unpacks the analog design
+# archives of the release (not used by the open PDK).  MAKEFLAGS is cleared
+# so that variables given to this make do not override the ones of the
+# sources.
+vendor-%:
+	sums=`cd ${BUILD_PATH} && cat ${VENDOR_SUMS} | sha256sum | cut -d' ' -f1` ; \
+	if test "x`cat ${VENDOR_PATH}/.unpacked 2>/dev/null`" != "x$${sums}" ; then \
+		if test -f ${VENDOR_PATH}/.unpacked ; then rm -rf ${VENDOR_PATH} ; fi ; \
+		mkdir -p ${VENDOR_PATH} ; \
+		cp -p ${BUILD_PATH}/Makefile ${VENDOR_PATH}/ ; \
+		rm -rf ${VENDOR_PATH}/scripts ${VENDOR_PATH}/sha256 ; \
+		cp -rp ${BUILD_PATH}/scripts ${BUILD_PATH}/sha256 ${VENDOR_PATH}/ ; \
+		MAKEFLAGS= ${MAKE} -C ${VENDOR_PATH} unzip ${RELEASE_OPT} ${ICS55_OPENPDK_OPTS} \
+			2>&1 | tee -a ${ICS55}_make.log && \
+		echo $${sums} > ${VENDOR_PATH}/.unpacked ; \
+	fi
+
+# "make openpdk" of the community directory of the build tree, into a new
+# staging directory.  Then:  the liberty views go to lib/ (the open_pdks
+# name; the sources call the directory liberty/, so the LibreLane
+# configuration is changed to match), the build stamp and the build tree are
+# removed and so are the disabled tools.
+openpdk-%:
+	rm -rf ${STAGING_PATH}/${ICS55}
+	MAKEFLAGS= ${MAKE} -C ${BUILD_PATH}/${COMMUNITY_DIR} openpdk ${ICS55_OPENPDK_OPTS} \
+		OPENPDKS_INSTALL_DIR=${STAGING_PATH}/${ICS55} \
+		2>&1 | tee -a ${ICS55}_make.log
+	rm -f ${STAGING_PATH}/${ICS55}/checkpoint
+	rm -rf ${BUILD_PATH}
+	for lib in ${STAGING_PATH}/${ICS55}/libs.ref/* ; do \
+		if test -d $${lib}/liberty ; then mv $${lib}/liberty $${lib}/lib ; fi ; \
+	done
+	if test -f ${STAGING_PATH}/${ICS55}/libs.tech/librelane/config.tcl ; then \
+		${SED} -i -e 's#/liberty/#/lib/#g' ${STAGING_PATH}/${ICS55}/libs.tech/librelane/config.tcl ; \
+	fi
+	for tool in ${TOOLS_DISABLED} ; do \
+		rm -rf ${STAGING_PATH}/${ICS55}/libs.tech/$${tool} ; \
+	done
+
+general-%: ${TECH}.json
+	mkdir -p ${STAGING_PATH}/${ICS55}/${CONFIG_DIR}
+	rm -f ${STAGING_PATH}/${ICS55}/${CONFIG_DIR}/nodeinfo.json
+	${CPP} ${ICS55_DEFS} ${COMMIT_DEFS} ${TECH}.json \
+		${STAGING_PATH}/${ICS55}/${CONFIG_DIR}/nodeinfo.json
+
+install: install-${ICS55}
+
+install-${ICS55}:
+	echo "Starting ics55 PDK migration on "`date` > ${ICS55}_install.log
+	${INSTALL} \
+		-source ${STAGING_PATH}/${ICS55} \
+		-finalpath ${SHARED_PDKS_PATH}/${ICS55} \
+		-variable PDKPATH \
+		-link_from ${LINK_TARGETS} 2>&1 | tee -a ${ICS55}_install.log
+	echo "Ended ics55 PDK migration on "`date` >> ${ICS55}_install.log
+
+uninstall: uninstall-${ICS55}
+
+uninstall-${ICS55}:
+	echo "Uninstalling ics55 PDK from ${SHARED_PDKS_PATH}"
+	if test "x${SHARED_PDKS_PATH}" != "x" ; then \
+		${RM} -rf ${SHARED_PDKS_PATH}/${ICS55} ; \
+	fi
+	echo "Finished ics55 PDK uninstall"
+
+clean: clean-${ICS55}
+
+clean-${ICS55}:
+	${RM} -rf ${STAGING_PATH}/${ICS55} ${BUILD_PATH}
+
+veryclean: veryclean-${ICS55}
+
+veryclean-${ICS55}: clean-${ICS55}
+	${RM} -rf ${VENDOR_PATH}
+	${RM} ${ICS55}_make.log
+	${RM} ${ICS55}_install.log
