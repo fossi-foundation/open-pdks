@@ -118,6 +118,8 @@ rmin['Metal5'] = '0.050'
 #--------------------------------------------------------------------
 
 cnom = {}
+cmin = {}
+cmax = {}
 
 cnom['Metal1'] = '0.0004'
 cnom['Metal2'] = '0.0003'
@@ -125,6 +127,13 @@ cnom['Metal3'] = '0.00028'
 cnom['Metal4'] = '0.000277'
 if variant == 'gf180mcuC':
     cnom['Metal5'] = '0.000174'
+if variant == 'gf180mcuD':
+    # isolated min-width wire, rules.openrcx.gf180mcuD.{min,nom,max}
+    cnom['Metal5'] = '0.000152'
+    cmin.update({'Metal1': '0.000388', 'Metal2': '0.000279', 'Metal3': '0.000263',
+                 'Metal4': '0.000255', 'Metal5': '0.000145'})
+    cmax.update({'Metal1': '0.000446', 'Metal2': '0.000309', 'Metal3': '0.000288',
+                 'Metal4': '0.000278', 'Metal5': '0.000159'})
 
 #--------------------------------------------------------------------
 
@@ -155,42 +164,15 @@ for corner in ['min', 'max', 'nom']:
         lmatch  = layerrex.match(line)
         if lmatch:
             curlayer = lmatch.group(1)
-            if curlayer in rnom:
-                if corner == 'min':
-                    try:
-                        rvalue = rmin[curlayer]
-                    except:
-                        rvalue = None
-                elif corner == 'max':
-                    try:
-                        rvalue = rmax[curlayer]
-                    except:
-                        rvalue = None
-                else:
-                    try:
-                        rvalue = rnom[curlayer]
-                    except:
-                        rvalue = None
+            if corner == 'min':
+                rvalue = rmin.get(curlayer)
+                cvalue = cmin.get(curlayer)
+            elif corner == 'max':
+                rvalue = rmax.get(curlayer)
+                cvalue = cmax.get(curlayer)
             else:
-                rvalue = None
-            if curlayer in cnom:
-                if corner == 'min':
-                    try:
-                        cvalue = cmin[curlayer]
-                    except:
-                        cvalue = None
-                elif corner == 'max':
-                    try:
-                        cvalue = cmax[curlayer]
-                    except:
-                        cvalue = None
-                else:
-                    try:
-                        cvalue = cnom[curlayer]
-                    except:
-                        cvalue = None
-            else:
-                cvalue = None
+                rvalue = rnom.get(curlayer)
+                cvalue = cnom.get(curlayer)
             outfile.write(line)
         elif rvalue and rmatch1:
             print('Layer ' + curlayer + ':  Rewriting resistance rpersq as value ' + rvalue)
